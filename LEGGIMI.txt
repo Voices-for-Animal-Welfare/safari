@@ -1,0 +1,31 @@
+VfAW Safari – come metterla online
+==================================
+
+Questa cartella contiene tutta l'app. Funziona offline dopo la prima apertura con internet.
+
+PROVA VELOCE E GRATUITA (Netlify Drop)
+1. Decomprimi questo file .zip sul computer.
+2. Vai su https://app.netlify.com/drop e crea un account gratuito.
+3. Trascina la cartella "vfaw-safari" nella pagina.
+4. Netlify ti dà un link (https://...netlify.app). Mandalo a chi deve provare l'app.
+
+SUL SITO VFAW (per il web manager)
+- Carica la cartella su un sottodominio, per esempio https://safari.vfaw-ngo.org
+- Serve HTTPS: senza HTTPS l'app non si salva per l'uso offline.
+- Nessun database e nessun server: sono solo file statici.
+
+PER IL TURISTA
+1. Aprire il link con internet, per esempio in hotel prima del safari.
+2. iPhone (Safari): Condividi > Aggiungi alla schermata Home.
+   Android (Chrome): menu ⋮ > Installa app / Aggiungi a schermata Home.
+3. Da quel momento l'app funziona anche senza rete nei parchi.
+   I dati (nome, avvistamenti, selfie, foto) restano solo sul telefono del turista.
+
+SE MODIFICHI UN FILE
+Apri sw.js e cambia VERSION (per esempio da vfaw-safari-v1 a vfaw-safari-v2),
+così i telefoni scaricano la versione nuova.
+
+LINK DA CONTROLLARE PRIMA DEL LANCIO
+- Donazioni: https://www.vfaw-ngo.org/donations
+- Email per "Photo wanted": contact@vfaw-ngo.org
+- Instagram: @voicesforanimalwelfare

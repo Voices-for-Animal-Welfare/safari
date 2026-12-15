@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VfAW Safari</title>
+<meta name="claude:search" content="Opening experience for a responsible-safari app: a black splash screen with a lion logo in a gold ring, then full-screen swipeable story slides with real photos introducing the organisation, and a traveller's pledge the user ticks and signs (in English, German or French) to unlock a safari diary of collectible animal cards with photos, stamps, a parks map, a quiz, badges and a final certificate. Black, lime green and sand colours, bold condensed titles. Like an app onboarding or welcome tour.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#020101"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Work Sans";font-weight:400;src:url(fonts/worksans-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Work Sans";font-weight:500;src:url(fonts/worksans-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Work Sans";font-weight:600;src:url(fonts/worksans-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Work Sans";font-weight:700;src:url(fonts/worksans-700.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--blk:#020101;--lime:#a7f109;--olive:#465415;--sand:#C8BA78;--wht:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--blk);color:var(--wht);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;letter-spacing:.01em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#splash{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 42%,#1a1f08 0,var(--blk) 62%);transition:opacity .7s,visibility .7s}
+#splash.gone{opacity:0;visibility:hidden}
+#splash img{width:min(58vw,260px);height:auto;animation:rise 1.6s cubic-bezier(.2,.8,.2,1) both}
+#splash .org{font:600 14px "Work Sans",sans-serif;letter-spacing:.06em;color:var(--sand);animation:fade 1s .9s both}
+#splash h1{font-size:clamp(40px,11vw,68px);animation:fade 1s 1.3s both}
+#splash h1 span{color:var(--lime)}
+.go{min-height:52px;padding:0 30px;border-radius:999px;border:0;background:var(--lime);color:var(--blk);font-weight:700;font-size:17px;animation:fade 1s 1.9s both}
+.go:disabled{background:#2a2d22;color:#777}
+@keyframes rise{from{opacity:0;transform:scale(.85);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<div id="splash">
+<img src="img/logo.png" alt="Voices for Animal Welfare logo">
+<div class="org">VOICES FOR ANIMAL WELFARE</div>
+<h1 data-ih="hero">We are their <span>voice.</span></h1>
+<button class="go" id="start" data-i="start">Begin your safari</button>
+</div>
+
+<style>
+#deck{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.sl>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,1,1,.15) 0,rgba(2,1,1,.25) 35%,rgba(2,1,1,.92) 72%,var(--blk) 100%)}
+.tx{position:relative;z-index:1;max-width:640px;width:100%;margin:0 auto;padding:24px 24px 120px}
+.kick{display:inline-block;font-weight:700;font-size:13px;color:var(--blk);background:var(--lime);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.tx h2{font-size:clamp(38px,9vw,60px);margin-bottom:14px}
+.tx h2 em{font-style:normal;color:var(--lime)}
+.tx p{margin:0 0 12px;font-size:17px;color:#e9e6dc;max-width:52ch}
+.fields{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fields span{border:1px solid var(--sand);color:var(--sand);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.cred{position:absolute;top:16px;right:16px;z-index:1;font-size:12px;color:rgba(255,255,255,.7)}
+</style>
+<main id="deck" aria-label="Welcome tour">
+
+<section class="sl">
+<img src="img/elephant.jpg" alt="An elephant grazing on the open savanna">
+<span class="cred">Photo: VfAW</span>
+<div class="tx">
+<span class="kick" data-i="k1">Welcome</span>
+<h2 data-ih="h1">Every animal you meet has a <em>story.</em></h2>
+<p data-i="p1">This is your safari diary. Spot animals, learn who they are, and discover how to share their world without disturbing it.</p>
+</div>
+</section>
+
+<section class="sl">
+<img src="img/lioness.jpg" alt="A lioness looking straight at the camera beside a safari vehicle" style="object-position:62% 40%">
+<span class="cred">Photo: VfAW</span>
+<div class="tx">
+<span class="kick" data-i="k2">Who we are</span>
+<h2 data-ih="h2">A bridge between <em>Europe</em> and <em>Africa.</em></h2>
+<p data-i="p2">Voices for Animal Welfare protects animals and inspires change. We empower young people and communities to take meaningful action for wild, farm, domestic and working animals.</p>
+<div class="fields" id="fields"></div>
+</div>
+</section>
+
+<section class="sl">
+<img src="img/giraffe.jpg" alt="A giraffe standing on a dirt track in the rain" style="object-position:50% 25%">
+<span class="cred">Photo: VfAW</span>
+<div class="tx">
+<span class="kick" data-i="k3">Why it matters</span>
+<h2 data-ih="h3">How you watch shapes how they <em>live.</em></h2>
+<p data-i="p3">A quiet vehicle, a respectful distance, a guide who waits: small choices show that animals are worth more wild and undisturbed. On this safari, you are part of protecting them.</p>
+</div>
+</section>
+
+<style>
+.pl{background:radial-gradient(circle at 80% 0,#1d2408 0,var(--blk) 55%);justify-content:flex-start;overflow-y:auto}
+.pl::after{display:none}
+.pl .tx{padding-bottom:130px;padding-top:68px}
+.pl ul{list-style:none;margin:18px 0;padding:0;display:grid;gap:8px}
+.pl li button{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid #2f3320;background:#0d0e08;color:var(--wht);text-align:left;font-size:16px;transition:background .2s,border-color .2s}
+.pl li button i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--olive);display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--blk)}
+.pl li button[aria-pressed=true]{border-color:var(--lime);background:#141a05}
+.pl li button[aria-pressed=true] i{background:var(--lime);border-color:var(--lime)}
+.pl li button[aria-pressed=true] i::after{content:"✓"}
+.sign{display:flex;gap:8px;flex-wrap:wrap}
+.sign input{flex:1 1 200px;min-height:52px;font-size:16px;padding:0 16px;border-radius:999px;border:1px solid #2f3320;background:#0d0e08;color:var(--wht)}
+.sign .go{animation:none}
+.dts{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.dts label{display:grid;gap:4px;font-size:13px;color:var(--sand)}
+.dts input{min-height:52px;font-size:16px;padding:0 14px;border-radius:14px;border:1px solid #2f3320;background:#0d0e08;color:var(--wht);color-scheme:dark}
+.done{text-align:center}
+.done img{width:120px;margin:0 auto 10px;display:block}
+.done h2{font-size:clamp(36px,9vw,56px)}
+.done .soon{margin-top:18px;font-size:14px;color:var(--sand)}
+</style>
+<section class="sl pl" id="pledge">
+<div class="tx" id="ptx">
+<span class="kick" data-i="pk">Your pledge</span>
+<h2 data-ih="ph">Before you go, make a <em>promise.</em></h2>
+<p data-i="pp"></p>
+<ul id="items"></ul>
+<form class="sign" id="sf">
+<input id="nm" data-ip="nm" aria-label="Name" autocomplete="given-name"><div class="dts"><label><span data-i="d1"></span><input type="date" id="d1"></label><label><span data-i="d2"></span><input type="date" id="d2"></label></div>
+<button class="go" id="sb" disabled data-i="sign"></button>
+</form>
+</div>
+</section>
+</main>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:640px;margin:0 auto;padding:16px 24px 28px}
+.dots{display:flex;gap:8px}
+.dots b{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.35);transition:width .3s,background .3s}
+.dots b.on{width:26px;background:var(--lime)}
+.nav button{min-width:52px;min-height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(2,1,1,.4);color:var(--wht);font-size:20px}
+.nav button:disabled{opacity:.25}
+.langs{position:fixed;top:12px;left:12px;z-index:12;display:flex;gap:4px}
+.langs button,#langs2 button{min-width:44px;min-height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(2,1,1,.5);color:#fff;font-weight:700;font-size:13px}
+.langs button[aria-pressed=true],#langs2 button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--blk)}
+#langs2{display:flex;gap:4px;margin-top:8px}
+.langs[hidden]{display:none}
+</style>
+<nav class="nav" id="nav"><button id="prev" aria-label="Previous">←</button><div class="dots" id="dots"></div><button id="next" aria-label="Next">→</button></nav>
+<div class="langs" id="langs"></div>
+
+<style>
+#app{position:fixed;inset:0;z-index:8;overflow-y:auto;background:var(--blk);display:none}
+#app.on{display:block}
+.top{position:sticky;top:0;z-index:4;background:rgba(2,1,1,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1c1f12}
+.top .in{max-width:1100px;margin:0 auto;padding:12px 16px 0}
+.hd{display:flex;align-items:center;gap:12px}
+.hd img{width:40px;height:40px}
+.hd .who{flex:1;font-size:14px;color:#cfcab4}
+.hd .who b{display:block;font:20px Anton,sans-serif;color:var(--wht);font-weight:400}
+.pts{text-align:right}
+.pts b{font:28px Anton,sans-serif;color:var(--lime);font-weight:400;display:block;line-height:1}
+.pts span{font-size:12px;color:#cfcab4}
+.prog{height:6px;border-radius:9px;background:#1c1f12;margin:10px 0 0;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--lime);transition:width .4s}
+.lvl{font-size:13px;color:var(--sand);margin-top:6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2f3320;background:transparent;color:var(--wht);font-weight:600;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--lime);border-color:var(--lime);color:var(--blk)}
+.pane{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.pane[hidden]{display:none}
+.pane h3{font:30px Anton,sans-serif;font-weight:400;margin:0 0 6px}
+.pane .sub{color:#b9b49c;margin:0 0 16px;font-size:15px}
+</style>
+<div id="app">
+<header class="top"><div class="in">
+<div class="hd"><img src="img/logo.png" alt="VfAW"><div class="who"><span data-i="of"></span><b id="uname">Traveller</b></div><div class="pts"><b id="score">0</b><span data-i="points"></span></div></div>
+<div class="prog"><i id="pbar"></i></div>
+<div class="lvl" id="lvl"></div><div class="lvl" id="trip" style="color:var(--lime)"></div><div id="langs2"></div>
+<nav class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="cards">Animal cards</button>
+<button role="tab" aria-selected="false" data-tab="map">Parks map</button>
+<button role="tab" aria-selected="false" data-tab="quiz">Quiz</button>
+<button role="tab" aria-selected="false" data-tab="badges">Badges</button>
+<button role="tab" aria-selected="false" data-tab="gallery">Gallery</button>
+<button role="tab" aria-selected="false" data-tab="cert">Certificate</button>
+</nav>
+</div></header>
+
+<style>
+.flt{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+.flt button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #2f3320;background:transparent;color:#d8d4c0;font-size:14px}
+.flt button.on{border-color:var(--sand);color:var(--sand);font-weight:600}
+.srch{width:100%;min-height:48px;font-size:16px;padding:0 16px;border-radius:999px;border:1px solid #2f3320;background:#0a0b06;color:var(--wht);margin-bottom:12px}
+.hint{font-size:13px;color:var(--sand);margin:2px 0 10px}
+.row .info{flex:none;font-size:13px;font-weight:700;color:var(--lime);border:1px solid var(--lime);border-radius:999px;padding:5px 12px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.list .grp{font-size:13px;font-weight:600;color:var(--sand);padding:14px 4px 2px}
+.row{display:flex;align-items:center;border-radius:14px;border:1px solid #23271a;background:#0a0b06}
+.row .rb{flex:1;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px 8px 4px;border:0;background:transparent;color:var(--wht);text-align:left}
+.row .tick{margin:0 2px 0 10px;width:44px;height:44px;border:0;background:transparent;position:relative;flex:none}
+.row .tick::before{content:"";position:absolute;inset:9px;border-radius:50%;border:2px solid var(--olive)}
+.row.seen{border-color:var(--lime)}.row.seen .tick::before{background:var(--lime);border-color:var(--lime)}
+.row.seen .tick::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--blk);font-weight:700;font-size:15px}
+.row .nm{flex:1;display:flex;flex-direction:column}
+.row .nm b{font-size:17px;font-weight:600}.row .nm small{font-size:13px;color:#b9b49c}
+.row .pt{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid #3a3f28}
+.row.rare .pt{background:var(--sand);border-color:var(--sand);color:var(--blk)}
+.row .chev{font-size:24px;color:#6d6a58}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:12px}
+.cd{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:2px solid #23271a;background:linear-gradient(160deg,var(--olive),#1a2008);text-align:left;padding:0;color:var(--wht);display:flex;flex-direction:column;justify-content:flex-end}
+.cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.45);transition:filter .5s}
+.cd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(2,1,1,.9))}
+.cd .sw{position:absolute;bottom:56px;left:12px;right:12px;z-index:1;font:clamp(26px,6vw,34px)/1 Anton,sans-serif;color:rgba(167,241,9,.22)}
+.cd.ph .sw{display:none}
+.cd .bt{position:relative;z-index:1;padding:12px}
+.cd .bt b{display:block;font:20px/1.1 Anton,sans-serif;font-weight:400}
+.cd .bt span{font-size:12px;color:#cfcab4}
+.cd .pt{position:absolute;top:10px;right:10px;z-index:2;font-size:12px;font-weight:700;background:rgba(2,1,1,.7);padding:3px 9px;border-radius:99px}
+.cd.rare{border-color:var(--sand)}
+.cd.rare .pt{background:var(--sand);color:var(--blk)}
+.cd.seen{border-color:var(--lime)}
+.cd.seen img{filter:none}
+.cd .stamp{position:absolute;z-index:2;left:10px;top:10px;transform:rotate(-12deg);border:2px solid var(--lime);color:var(--lime);font:13px Anton,sans-serif;padding:3px 8px;border-radius:6px;background:rgba(2,1,1,.55)}
+.cd .soon{font-size:11px;color:var(--lime)}
+.cd.big{grid-column:1/-1;aspect-ratio:16/10}
+.cd.big .bt b{font-size:28px}
+.cd .cr{position:absolute;z-index:2;right:12px;bottom:12px;font-size:11px;color:rgba(255,255,255,.75)}
+.cd .ic{position:absolute;inset:14% 20% 34%;color:rgba(167,241,9,.3);display:grid;place-items:center}
+.cd .ic svg{width:100%;height:100%}
+.cd.own img{filter:none}
+.want{border:1px dashed var(--sand);border-radius:12px;padding:12px 14px}
+.want .mail{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+</style>
+<section class="pane" id="p-cards">
+<h3 data-i="ch"></h3>
+<p class="sub" data-i="cs"></p>
+<input type="search" id="srch" class="srch" data-ip="srch" autocomplete="off">
+<div class="flt" id="flt"></div>
+<p class="hint" data-i="hint"></p>
+<ul class="list" id="cards"></ul>
+</section>
+
+<style>
+.mapw{background:#0a0b06;border:1px solid #23271a;border-radius:20px;padding:10px}
+.mapw svg{width:100%;height:auto;display:block}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin-top:14px}
+.plist div{display:flex;justify-content:space-between;gap:8px;border:1px solid #23271a;border-radius:12px;padding:10px 14px}
+.plist div.on{border-color:var(--lime)}
+.plist b{color:var(--lime)}
+</style>
+<section class="pane" id="p-map" hidden>
+<h3 data-i="mh"></h3>
+<p class="sub" data-i="ms"></p>
+<div class="mapw" id="map"></div>
+<div class="plist" id="plist"></div>
+</section>
+
+<style>
+.qz{max-width:620px;background:#0a0b06;border:1px solid #23271a;border-radius:20px;padding:20px}
+.clue{font-size:20px;margin:6px 0 16px;padding:16px;border-radius:14px;background:#141a05;border-left:4px solid var(--lime)}
+.opts{display:grid;gap:8px}
+.opts button{min-height:54px;text-align:left;padding:0 16px;border-radius:14px;border:1px solid #2f3320;background:transparent;color:var(--wht);font-size:16px;font-weight:600}
+.opts button.right{background:var(--lime);border-color:var(--lime);color:var(--blk)}
+.opts button.wrong{background:#5a1d12;border-color:#5a1d12}
+.qf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;color:#b9b49c;font-size:14px}
+.btn{min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--lime);color:var(--blk);font-weight:700}
+.btn2{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--sand);background:transparent;color:var(--sand);font-weight:700}
+</style>
+<section class="pane" id="p-quiz" hidden>
+<h3 data-i="qh"></h3>
+<p class="sub" data-i="qs"></p>
+<div class="qz"><div class="clue" id="clue"></div><div class="opts" id="opts"></div><div class="qf"><span id="qres" aria-live="polite"></span><button class="btn" id="qnext" data-i="qn"></button></div></div>
+</section>
+
+<style>
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.bg{border:1px solid #23271a;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center}
+.bg .md{flex:none;width:54px;height:54px;border-radius:50%;border:2px dashed #3a3f28;display:grid;place-items:center;font:18px Anton,sans-serif;color:#555}
+.bg.won{border-color:var(--sand)}
+.bg.won .md{border:2px solid var(--sand);background:radial-gradient(circle,#3a3416,#1a1708);color:var(--sand)}
+.bg b{display:block;font-size:16px}
+.bg p{margin:2px 0 6px;font-size:13px;color:#b9b49c}
+.bg .gb{height:5px;border-radius:9px;background:#1c1f12;overflow:hidden}
+.bg .gb i{display:block;height:100%;background:var(--lime)}
+.lvls{display:grid;gap:6px;margin-top:22px;max-width:620px}
+.lv{display:flex;align-items:center;gap:10px;font-size:14px}
+.lv span{flex:none;width:12em}
+.lv div{flex:1;height:8px;border-radius:9px;background:#1c1f12;overflow:hidden}
+.lv i{display:block;height:100%;background:var(--sand)}
+</style>
+<section class="pane" id="p-badges" hidden>
+<h3 data-i="bh"></h3>
+<p class="sub" data-i="bs"></p>
+<div class="bdg" id="bdg"></div>
+<div class="lvls" id="lvls"></div>
+<div class="edd" id="edd"></div>
+<p style="margin-top:30px"><button class="btn2" id="rst" data-i="reset"></button> <span id="rstc" style="font-size:14px;color:#b9b49c"></span></p>
+</section>
+
+<style>
+.cert{max-width:560px;margin:0 auto;border-radius:22px;padding:28px 24px;text-align:center;background:radial-gradient(circle at 50% 0,#1d2408,var(--blk) 70%);border:2px solid var(--sand);position:relative}
+.cert img.lg{width:96px}
+.cert .t{font-size:12px;letter-spacing:.08em;color:var(--sand);font-weight:600}
+.cert h4{font:clamp(34px,8vw,48px)/1 Anton,sans-serif;font-weight:400;margin:10px 0 4px;color:var(--lime)}
+.cert p{margin:6px 0;color:#e6e2d2}
+.cert .st{display:flex;justify-content:center;gap:22px;margin:18px 0}
+.cert .st b{display:block;font:30px Anton,sans-serif;font-weight:400;color:var(--wht)}
+.cert .st span{font-size:12px;color:#b9b49c}
+.thumbs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 16px}
+.thumbs span{font-size:12px;border:1px solid #3a3f28;border-radius:99px;padding:3px 10px}
+.cact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.req{display:grid;gap:8px;max-width:620px;margin-bottom:18px}
+.req div{display:flex;align-items:center;gap:12px;border:1px solid #23271a;border-radius:14px;padding:12px 14px}
+.req i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--olive)}
+.req .ok{border-color:var(--lime)}.req .ok i{background:var(--lime);border-color:var(--lime)}
+.req span{flex:1}.req b{color:var(--lime);font-size:14px}
+.lock{max-width:560px;border:2px dashed #3a3f28;border-radius:22px;padding:34px 20px;text-align:center;color:#b9b49c}
+.lock img{width:80px;opacity:.35}
+.cimg{display:block;width:100%;max-width:520px;margin:0 auto;border-radius:16px}
+.file{display:inline-flex;align-items:center;cursor:pointer}.file input{position:absolute;width:1px;height:1px;opacity:0}
+.lnk{display:inline-flex;align-items:center;text-decoration:none}
+.sup{max-width:620px;margin-top:22px;border-top:1px solid #23271a;padding-top:18px}
+.sup h3{font-size:24px}.sup p{color:#d8d4c0;margin:4px 0 12px}
+</style>
+<style>
+.gal{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.gal figure{margin:0;border-radius:18px;overflow:hidden;position:relative;cursor:pointer;border:1px solid #23271a}
+.gal img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:end;gap:8px;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(2,1,1,.85))}
+.gal figcaption b{font:22px Anton,sans-serif;font-weight:400}.gal figcaption span{font-size:12px;color:#d8d4c0}
+</style>
+<section class="pane" id="p-gallery" hidden>
+<h3 data-i="gl"></h3>
+<p class="sub" data-i="gs"></p>
+<div class="gal" id="gal"></div>
+<p style="margin-top:18px"><a class="btn lnk" href="https://www.instagram.com/voicesforanimalwelfare/" target="_blank" rel="noopener" data-i="follow"></a></p>
+</section>
+<section class="pane" id="p-cert" hidden>
+<h3 data-i="xh"></h3>
+<p class="sub" data-i="xs"></p>
+<div class="req" id="req"></div>
+<div id="cwrap"></div>
+<div class="sup"><h3 data-i="sh"></h3><p data-i="sp"></p><a class="btn lnk" href="https://www.vfaw-ngo.org/donations" target="_blank" rel="noopener" data-i="donate"></a></div>
+<div class="sup"><h3 data-i="jh"></h3><p data-i="jp"></p><div class="cact" style="justify-content:flex-start"><a class="btn2 lnk" href="https://www.vfaw-ngo.org/" target="_blank" rel="noopener" data-i="news">Newsletter</a><a class="btn2 lnk" href="https://www.instagram.com/voicesforanimalwelfare/" target="_blank" rel="noopener">Instagram</a></div></div>
+</section>
+</div>
+
+<style>
+dialog{border:0;border-radius:22px;padding:0;max-width:560px;width:calc(100% - 20px);max-height:calc(100% - 30px);background:#0d0e08;color:var(--wht);overflow:auto}
+dialog::backdrop{background:rgba(2,1,1,.8)}
+.dimg{position:relative;min-height:150px;background:linear-gradient(160deg,var(--olive),#1a2008);display:flex;align-items:flex-end;padding:18px}
+.dimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#0d0e08)}
+.dimg h2{position:relative;z-index:1;font-size:36px}
+.dph{margin:0;background:#000;position:relative}
+.dph img{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain}
+.dph figcaption{position:absolute;right:10px;bottom:8px;font-size:11px;color:rgba(255,255,255,.8);background:rgba(2,1,1,.5);padding:2px 8px;border-radius:99px}
+.dn{font-size:34px;margin-top:10px}
+.dimg .ic{position:absolute;right:16px;top:12px;width:90px;height:90px;color:rgba(167,241,9,.3)}
+.dimg .ic svg{width:100%;height:100%}
+.dimg .noph{position:absolute;top:16px;left:18px;font:40px Anton,sans-serif;color:rgba(167,241,9,.25)}
+.dbd{padding:4px 20px 20px;display:grid;gap:12px}
+.dbd .sci{font-style:italic;color:#b9b49c;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid #3a3f28}
+.tags .r{border-color:var(--sand);color:var(--sand)}
+.dbd h5{margin:0;font-size:13px;color:var(--sand);font-weight:600}
+.dbd p{margin:2px 0 0}
+.tip{border-left:4px solid var(--lime);background:#141a05;border-radius:10px;padding:10px 14px}
+.pk{display:flex;flex-wrap:wrap;gap:6px}
+.pk button{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid #3a3f28;background:transparent;color:var(--wht);font-size:14px}
+.pk button.sug{border-color:var(--lime);color:var(--lime)}
+.drow{display:flex;gap:8px;flex-wrap:wrap}
+.drow button{flex:1}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);opacity:0;pointer-events:none;background:var(--lime);color:var(--blk);font-weight:700;padding:12px 20px;border-radius:999px;transition:transform .35s;z-index:30;max-width:calc(100% - 24px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+<dialog id="dlg"><div id="dc"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+
+<script>
+{
+const U={
+en:{start:'Begin your safari',cont:'Continue my diary',hero:'We are their <span>voice.</span>',
+k1:'Welcome',h1:'Every animal you meet has a <em>story.</em>',p1:'This is your safari diary. Spot animals, learn who they are, and discover how to share their world without disturbing it.',
+k2:'Who we are',h2:'A bridge between <em>Europe</em> and <em>Africa.</em>',p2:'Voices for Animal Welfare protects animals and inspires change. We empower young people and communities to take meaningful action for wild, farm, domestic and working animals.',f:['Animal law','Veterinary science','Education in schools','Animal photography'],
+k3:'Why it matters',h3:'How you watch shapes how they <em>live.</em>',p3:'A quiet vehicle, a respectful distance, a guide who waits: small choices show that animals are worth more wild and undisturbed. On this safari, you are part of protecting them.',
+pk:'Your pledge',ph:'Before you go, make a <em>promise.</em>',pp:'Tap each commitment, add your safari dates, then sign to unlock your diary.',
+pl:['I stay on the tracks and give animals their space.','I keep my voice low and the engine off when we stop.','I never feed wildlife.','I never share the exact location of rare animals.','I never buy souvenirs made from animal parts.'],
+nm:'Your first name',d1:'Safari starts',d2:'Safari ends',sign:'Sign my pledge',signed:'Pledge signed',welcome:'Welcome,',thanks:'Thank you for travelling with care. Your safari diary is unlocked.',open:'Open my diary',
+of:'Safari diary of',traveller:'Traveller',points:'points',species:'species',parks:'parks',next:'next level at {n} points',trip:'Safari: {a} – {b}',endedOn:'Safari ended on {d} · your diary is now a keepsake',
+tabs:['Checklist','Parks map','Quiz','Badges','Certificate'],
+ch:'Your collection',cs:'Your safari checklist. Tap an animal to see its photo and story, and tick it off when you spot it.',all:'All',stamped:'Stamped',todo:'Still to see',
+cat:{big5:'Big Five',pred:'Predators',erb:'Herbivores',prim:'Primates',ucc:'Birds',rett:'Reptiles'},
+rar:['Common','Frequent','Rare','Very rare'],seen:'SEEN',soon:'Photo coming soon',
+iu:{LC:'Least Concern',NT:'Near Threatened',VU:'Vulnerable',EN:'Endangered',CR:'Critically Endangered'},
+sw:'Swahili',about:'About',where:'Where to see it in Tanzania',tip:'VfAW tip',yours:'Your sighting',whereSaw:'Where did you see it?',else:'Somewhere else',unstamp:'Remove stamp',close:'Close',locked:'Your safari has ended, so your diary is now a keepsake and can no longer be changed.',
+tipd:{big5:'Stay on the tracks, switch off the engine and keep your voice down. Always leave the animal a clear way out.',erb:'Never chase herds with the vehicle, and follow your guide\'s pace.',prim:'Never feed them, and close the windows when the vehicle is parked.',ucc:'No recorded calls to attract them: playback stresses birds, especially when nesting.',rett:'Keep away from riverbanks: crocodiles are very fast out of the water too.'},
+tStamp:'{n} stamped · +{p} points',tBadge:'Badge unlocked: {n} · +{p}',
+mh:'Parks you have explored',ms:'Each park lights up when you stamp an animal there. Schematic map, not to scale.',victoria:'Lake Victoria',ocean:'Indian Ocean →',nStamped:'{n} stamped',
+qh:'Guess the animal',qs:'Read the clue and pick the answer. +5 points for every right answer.',qn:'Next question',qr:'Right answers: {n}',qok:'Correct! +5 points · ',qno:'It was: {n} · ',
+bh:'Badges',bs:'Unlock badges for bonus points.',reset:'Reset my diary',sure:'This deletes your diary, pledge and dates. Are you sure?',yes:'Yes, reset',
+G:[['First sighting','Stamp your first animal.'],['The Big Five','Lion, leopard, elephant, buffalo and rhino.'],['All the cats','Lion, leopard, cheetah, caracal and serval.'],['Birdwatcher','Spot 5 bird species.'],['Conservation witness','Spot 5 vulnerable or endangered species.'],['Park hopper','Stamp animals in 3 different parks.'],['Halfway there','Stamp half of all species.'],['Savanna expert','Get 10 quiz answers right.']],
+LV:['Curious traveller','Explorer','Tracker','Ranger','Guardian of the savanna'],
+xh:'Your certificate',xs:'Complete your checklist and the quiz. On the last day of your safari, your certificate unlocks.',r1:'Stamp at least {n} animals',r2:'Get {n} quiz answers right',r3:'Reach the last day of your safari ({d})',done:'Done',lock:'Your certificate unlocks when all three steps are complete.',
+selfie:'Add a selfie',selfie2:'Change selfie',dl:'Download certificate',copy:'Copy caption',snote:'Your selfie stays on your phone. Share your certificate and tag <b>@voicesforanimalwelfare</b>.',
+cap:'I just finished my safari in Tanzania with the @voicesforanimalwelfare diary: {s} species, {p} points. I signed the VfAW Responsible Safari Pledge. We are their voice. #VoicesForAnimalWelfare #ResponsibleSafari',
+copied:'Caption copied',nocopy:'Copy not available here',saved:'Certificate saved',cancel:'Download cancelled.',nodl:'Download is not available here: press and hold the certificate to save it.',fallback:'If the download did not start, press and hold the certificate to save it to your photos.',badphoto:'Could not read that photo',
+c1:'CERTIFICATE OF RESPONSIBLE SAFARI',c2:'This certifies that',c3:'explored Tanzania with respect and signed the VfAW Pledge',
+sh:'Support responsible safaris',sp:'This app is free for every traveller. Your donation supports our responsible safari workshops for guides and tour operators in Tanzania.',donate:'Donate to VfAW',
+jh:'Join our community',jp:'Follow our projects for animals in Tanzania and Europe, and get updates on what your support makes possible.',news:'Newsletter',loc:'en-GB'},
+de:{start:'Safari starten',cont:'Mein Tagebuch öffnen',hero:'Wir sind ihre <span>Stimme.</span>',
+k1:'Willkommen',h1:'Jedes Tier, dem du begegnest, hat eine <em>Geschichte.</em>',p1:'Das ist dein Safari-Tagebuch. Entdecke Tiere, lerne sie kennen und erfahre, wie du ihre Welt teilen kannst, ohne sie zu stören.',
+k2:'Wer wir sind',h2:'Eine Brücke zwischen <em>Europa</em> und <em>Afrika.</em>',p2:'Voices for Animal Welfare schützt Tiere und bewegt Menschen zum Handeln. Wir befähigen junge Menschen und Gemeinschaften, sich für Wild-, Nutz-, Haus- und Arbeitstiere einzusetzen.',f:['Tierschutzrecht','Veterinärwissenschaft','Bildung an Schulen','Tierfotografie'],
+k3:'Warum es zählt',h3:'Wie du beobachtest, prägt, wie sie <em>leben.</em>',p3:'Ein leises Fahrzeug, respektvoller Abstand, ein Guide, der wartet: Kleine Entscheidungen zeigen, dass Tiere wild und ungestört mehr wert sind. Auf dieser Safari hilfst du mit, sie zu schützen.',
+pk:'Dein Versprechen',ph:'Bevor es losgeht: ein <em>Versprechen.</em>',pp:'Tippe auf jede Zusage, gib deine Safari-Daten ein und unterschreibe, um dein Tagebuch freizuschalten.',
+pl:['Ich bleibe auf den Wegen und lasse den Tieren ihren Raum.','Wenn wir anhalten, spreche ich leise und der Motor ist aus.','Ich füttere niemals Wildtiere.','Ich teile nie den genauen Standort seltener Tiere.','Ich kaufe keine Souvenirs aus Tierteilen.'],
+nm:'Dein Vorname',d1:'Safari-Beginn',d2:'Safari-Ende',sign:'Versprechen unterschreiben',signed:'Versprechen unterschrieben',welcome:'Willkommen,',thanks:'Danke, dass du achtsam reist. Dein Safari-Tagebuch ist freigeschaltet.',open:'Tagebuch öffnen',
+of:'Safari-Tagebuch von',traveller:'Reisende',points:'Punkte',species:'Arten',parks:'Parks',next:'nächstes Level ab {n} Punkten',trip:'Safari: {a} – {b}',endedOn:'Safari beendet am {d} · dein Tagebuch ist jetzt eine Erinnerung',
+tabs:['Checkliste','Parkkarte','Quiz','Abzeichen','Zertifikat'],
+ch:'Deine Sammlung',cs:'Deine Safari-Checkliste. Tippe auf ein Tier, um Foto und Steckbrief zu sehen, und hake es ab, wenn du es entdeckst.',all:'Alle',stamped:'Gestempelt',todo:'Noch offen',
+cat:{big5:'Big Five',pred:'Raubtiere',erb:'Pflanzenfresser',prim:'Primaten',ucc:'Vögel',rett:'Reptilien'},
+rar:['Häufig','Regelmäßig','Selten','Sehr selten'],seen:'GESEHEN',soon:'Foto folgt',
+iu:{LC:'Nicht gefährdet',NT:'Potenziell gefährdet',VU:'Gefährdet',EN:'Stark gefährdet',CR:'Vom Aussterben bedroht'},
+sw:'Suaheli',about:'Steckbrief',where:'Wo in Tansania',tip:'VfAW-Tipp',yours:'Deine Sichtung',whereSaw:'Wo hast du es gesehen?',else:'Woanders',unstamp:'Stempel entfernen',close:'Schließen',locked:'Deine Safari ist zu Ende: Dein Tagebuch ist jetzt eine Erinnerung und kann nicht mehr geändert werden.',
+tipd:{big5:'Bleib auf den Wegen, schalte den Motor aus und sprich leise. Lass dem Tier immer einen freien Weg.',erb:'Verfolge Herden nie mit dem Fahrzeug und richte dich nach dem Tempo deines Guides.',prim:'Füttere sie niemals und schließe die Fenster, wenn das Fahrzeug steht.',ucc:'Keine abgespielten Rufe, um sie anzulocken: Das stresst Vögel, besonders beim Brüten.',rett:'Halte Abstand zu Ufern: Krokodile sind auch an Land sehr schnell.'},
+tStamp:'{n} gestempelt · +{p} Punkte',tBadge:'Abzeichen freigeschaltet: {n} · +{p}',
+mh:'Deine erkundeten Parks',ms:'Jeder Park leuchtet auf, sobald du dort ein Tier stempelst. Schematische Karte, nicht maßstabsgetreu.',victoria:'Victoriasee',ocean:'Indischer Ozean →',nStamped:'{n} gestempelt',
+qh:'Errate das Tier',qs:'Lies den Hinweis und wähle die Antwort. +5 Punkte für jede richtige Antwort.',qn:'Nächste Frage',qr:'Richtige Antworten: {n}',qok:'Richtig! +5 Punkte · ',qno:'Richtig wäre: {n} · ',
+bh:'Abzeichen',bs:'Schalte Abzeichen für Bonuspunkte frei.',reset:'Tagebuch zurücksetzen',sure:'Damit werden dein Tagebuch, dein Versprechen und deine Daten gelöscht. Bist du sicher?',yes:'Ja, zurücksetzen',
+G:[['Erste Sichtung','Stemple dein erstes Tier.'],['Die Big Five','Löwe, Leopard, Elefant, Büffel und Nashorn.'],['Alle Katzen','Löwe, Leopard, Gepard, Karakal und Serval.'],['Vogelbeobachtung','Entdecke 5 Vogelarten.'],['Artenschutz-Zeuge','Entdecke 5 gefährdete Arten.'],['Park-Entdecker','Stemple Tiere in 3 verschiedenen Parks.'],['Halbzeit','Stemple die Hälfte aller Arten.'],['Savannen-Profi','Beantworte 10 Quizfragen richtig.']],
+LV:['Neugierig unterwegs','Entdecker','Fährtenleser','Ranger','Hüter der Savanne'],
+xh:'Dein Zertifikat',xs:'Fülle deine Checkliste und das Quiz aus. Am letzten Tag deiner Safari wird dein Zertifikat freigeschaltet.',r1:'Stemple mindestens {n} Tiere',r2:'Beantworte {n} Quizfragen richtig',r3:'Erreiche den letzten Tag deiner Safari ({d})',done:'Erledigt',lock:'Dein Zertifikat wird freigeschaltet, sobald alle drei Schritte erledigt sind.',
+selfie:'Selfie hinzufügen',selfie2:'Selfie ändern',dl:'Zertifikat herunterladen',copy:'Text kopieren',snote:'Dein Selfie bleibt auf deinem Handy. Teile dein Zertifikat und markiere <b>@voicesforanimalwelfare</b>.',
+cap:'Meine Safari in Tansania mit dem @voicesforanimalwelfare Tagebuch: {s} Arten, {p} Punkte. Ich habe das VfAW-Versprechen für verantwortungsvolle Safaris unterschrieben. Wir sind ihre Stimme. #VoicesForAnimalWelfare #ResponsibleSafari',
+copied:'Text kopiert',nocopy:'Kopieren hier nicht möglich',saved:'Zertifikat gespeichert',cancel:'Download abgebrochen.',nodl:'Download hier nicht verfügbar: Halte das Zertifikat gedrückt, um es zu speichern.',fallback:'Falls der Download nicht startet, halte das Zertifikat gedrückt, um es in deinen Fotos zu speichern.',badphoto:'Dieses Foto konnte nicht gelesen werden',
+c1:'ZERTIFIKAT FÜR VERANTWORTUNGSVOLLE SAFARI',c2:'Hiermit wird bestätigt, dass',c3:'Tansania mit Respekt erkundet und das VfAW-Versprechen unterschrieben hat',
+sh:'Unterstütze verantwortungsvolle Safaris',sp:'Diese App ist für alle Reisenden kostenlos. Deine Spende unterstützt unsere Workshops zu verantwortungsvollen Safaris für Guides und Reiseveranstalter in Tansania.',donate:'An VfAW spenden',
+jh:'Werde Teil unserer Community',jp:'Verfolge unsere Projekte für Tiere in Tansania und Europa und erfahre, was deine Unterstützung möglich macht.',news:'Newsletter',loc:'de-DE'},
+fr:{start:'Commencer mon safari',cont:'Continuer mon carnet',hero:'Nous sommes leur <span>voix.</span>',
+k1:'Bienvenue',h1:'Chaque animal que vous croisez a une <em>histoire.</em>',p1:'Voici votre carnet de safari. Repérez les animaux, découvrez qui ils sont et comment partager leur monde sans le perturber.',
+k2:'Qui sommes-nous',h2:'Un pont entre l’<em>Europe</em> et l’<em>Afrique.</em>',p2:'Voices for Animal Welfare protège les animaux et inspire le changement. Nous donnons aux jeunes et aux communautés les moyens d’agir pour les animaux sauvages, d’élevage, domestiques et de travail.',f:['Droit animal','Science vétérinaire','Éducation à l’école','Photographie animalière'],
+k3:'Pourquoi c’est important',h3:'Votre façon d’observer influence leur <em>vie.</em>',p3:'Un véhicule silencieux, une distance respectueuse, un guide qui sait attendre : de petits choix montrent que les animaux valent plus sauvages et tranquilles. Pendant ce safari, vous contribuez à les protéger.',
+pk:'Votre engagement',ph:'Avant de partir, prenez un <em>engagement.</em>',pp:'Touchez chaque engagement, indiquez les dates de votre safari, puis signez pour débloquer votre carnet.',
+pl:['Je reste sur les pistes et je laisse aux animaux leur espace.','Quand nous nous arrêtons, je parle bas et le moteur est coupé.','Je ne nourris jamais les animaux sauvages.','Je ne partage jamais la position exacte des animaux rares.','Je n’achète jamais de souvenirs faits à partir d’animaux.'],
+nm:'Votre prénom',d1:'Début du safari',d2:'Fin du safari',sign:'Signer mon engagement',signed:'Engagement signé',welcome:'Bienvenue,',thanks:'Merci de voyager avec respect. Votre carnet de safari est débloqué.',open:'Ouvrir mon carnet',
+of:'Carnet de safari de',traveller:'Voyageur',points:'points',species:'espèces',parks:'parcs',next:'niveau suivant à {n} points',trip:'Safari : {a} – {b}',endedOn:'Safari terminé le {d} · votre carnet est désormais un souvenir',
+tabs:['Liste','Carte des parcs','Quiz','Badges','Certificat'],
+ch:'Votre collection',cs:'Votre liste de safari. Touchez un animal pour voir sa photo et son histoire, puis cochez-le quand vous l’apercevez.',all:'Tous',stamped:'Tamponnés',todo:'À voir',
+cat:{big5:'Big Five',pred:'Prédateurs',erb:'Herbivores',prim:'Primates',ucc:'Oiseaux',rett:'Reptiles'},
+rar:['Commun','Fréquent','Rare','Très rare'],seen:'VU',soon:'Photo à venir',
+iu:{LC:'Préoccupation mineure',NT:'Quasi menacé',VU:'Vulnérable',EN:'En danger',CR:'En danger critique'},
+sw:'Swahili',about:'À propos',where:'Où l’observer en Tanzanie',tip:'Conseil VfAW',yours:'Votre observation',whereSaw:'Où l’avez-vous vu ?',else:'Ailleurs',unstamp:'Retirer le tampon',close:'Fermer',locked:'Votre safari est terminé : votre carnet est désormais un souvenir et ne peut plus être modifié.',
+tipd:{big5:'Restez sur les pistes, coupez le moteur et parlez bas. Laissez toujours à l’animal une voie libre.',erb:'Ne poursuivez jamais les troupeaux en véhicule et suivez le rythme de votre guide.',prim:'Ne les nourrissez jamais et fermez les fenêtres quand le véhicule est à l’arrêt.',ucc:'Pas de cris enregistrés pour les attirer : cela stresse les oiseaux, surtout pendant la nidification.',rett:'Restez loin des berges : les crocodiles sont aussi très rapides hors de l’eau.'},
+tStamp:'{n} tamponné · +{p} points',tBadge:'Badge débloqué : {n} · +{p}',
+mh:'Les parcs explorés',ms:'Chaque parc s’allume quand vous y tamponnez un animal. Carte schématique, pas à l’échelle.',victoria:'Lac Victoria',ocean:'Océan Indien →',nStamped:'{n} tamponnés',
+qh:'Devinez l’animal',qs:'Lisez l’indice et choisissez la réponse. +5 points par bonne réponse.',qn:'Question suivante',qr:'Bonnes réponses : {n}',qok:'Bravo ! +5 points · ',qno:'C’était : {n} · ',
+bh:'Badges',bs:'Débloquez des badges pour gagner des points bonus.',reset:'Réinitialiser mon carnet',sure:'Cela efface votre carnet, votre engagement et vos dates. Vous êtes sûr ?',yes:'Oui, réinitialiser',
+G:[['Première observation','Tamponnez votre premier animal.'],['Les Big Five','Lion, léopard, éléphant, buffle et rhinocéros.'],['Tous les félins','Lion, léopard, guépard, caracal et serval.'],['Ornithologue','Observez 5 espèces d’oiseaux.'],['Témoin de la conservation','Observez 5 espèces vulnérables ou menacées.'],['Explorateur de parcs','Tamponnez des animaux dans 3 parcs différents.'],['À mi-chemin','Tamponnez la moitié des espèces.'],['Expert de la savane','Répondez correctement à 10 questions.']],
+LV:['Voyageur curieux','Explorateur','Pisteur','Ranger','Gardien de la savane'],
+xh:'Votre certificat',xs:'Complétez votre liste et le quiz. Le dernier jour de votre safari, votre certificat se débloque.',r1:'Tamponnez au moins {n} animaux',r2:'Répondez correctement à {n} questions',r3:'Atteignez le dernier jour de votre safari ({d})',done:'Fait',lock:'Votre certificat se débloque une fois les trois étapes terminées.',
+selfie:'Ajouter un selfie',selfie2:'Changer le selfie',dl:'Télécharger le certificat',copy:'Copier la légende',snote:'Votre selfie reste sur votre téléphone. Partagez votre certificat et identifiez <b>@voicesforanimalwelfare</b>.',
+cap:'Je viens de terminer mon safari en Tanzanie avec le carnet @voicesforanimalwelfare : {s} espèces, {p} points. J’ai signé l’engagement VfAW pour un safari responsable. Nous sommes leur voix. #VoicesForAnimalWelfare #ResponsibleSafari',
+copied:'Légende copiée',nocopy:'Copie impossible ici',saved:'Certificat enregistré',cancel:'Téléchargement annulé.',nodl:'Téléchargement indisponible ici : appuyez longuement sur le certificat pour l’enregistrer.',fallback:'Si le téléchargement ne démarre pas, appuyez longuement sur le certificat pour l’enregistrer dans vos photos.',badphoto:'Impossible de lire cette photo',
+c1:'CERTIFICAT DE SAFARI RESPONSABLE',c2:'Nous certifions que',c3:'a exploré la Tanzanie avec respect et signé l’engagement VfAW',
+sh:'Soutenez les safaris responsables',sp:'Cette application est gratuite pour tous les voyageurs. Votre don soutient nos ateliers sur le safari responsable pour les guides et les tour-opérateurs en Tanzanie.',donate:'Faire un don à VfAW',
+jh:'Rejoignez notre communauté',jp:'Suivez nos projets pour les animaux en Tanzanie et en Europe, et découvrez ce que votre soutien rend possible.',news:'Newsletter',loc:'fr-FR'}};
+const TXDE={
+leone:['Löwe','Serengeti, Ngorongoro, Tarangire, Ruaha','Die einzige Katze, die in Gruppen lebt – den Rudeln, angeführt von verwandten Weibchen. Löwen können bis zu 20 Stunden am Tag ruhen.','Ruht bis zu 20 Stunden am Tag und lebt in Gruppen, die von Weibchen geführt werden.','Bitte deinen Guide während einer Jagd nicht, näher heranzufahren: Störungen können die Jagd scheitern lassen.'],
+leopardo:['Leopard','Serengeti (Gebiet Seronera), Ruaha, Tarangire','Einzelgänger und vor allem nachts aktiv. Er zieht seine Beute auf Bäume, um sie vor Löwen und Hyänen zu schützen.','Ein Einzelgänger, der seine Beute auf Bäume schleppt, um sie vor Rivalen zu schützen.','Sitzt er auf einem Baum, halte Abstand und bilde keine Ansammlung von Fahrzeugen.'],
+elefante:['Afrikanischer Elefant','Tarangire, Ruaha, Serengeti, Nyerere','Das größte Landtier. Familien werden vom ältesten Weibchen geführt, der Leitkuh. Die Wilderei für Elfenbein ist weiterhin eine ernste Bedrohung.','Seine Familien werden vom ältesten Weibchen geführt, der Leitkuh.','Schlägt er mit den Ohren oder trompetet, ist er nervös: Lass den Guide ruhig zurücksetzen. Kaufe niemals Elfenbein.'],
+bufalo:['Kaffernbüffel','Ngorongoro, Serengeti, Ruaha, Nyerere','Bildet Herden aus Hunderten Tieren. Alte, einzelgängerische Bullen, die „Dagga Boys“, gehören zu den unberechenbarsten Tieren der Savanne.','Seine alten, einzelgängerischen Männchen heißen „Dagga Boys“.','Folge bei Fußsafaris immer den Anweisungen des Rangers.'],
+rinoceronte:['Spitzmaulnashorn','Ngorongoro-Krater, Serengeti (Gebiet Moru)','Mit seiner spitzen Oberlippe greift es Blätter und Zweige. Es überlebt dank bewaffnetem Schutz und ständiger Überwachung.','Hat eine spitze Oberlippe, ideal zum Greifen von Zweigen und Blättern.','Teile niemals den genauen Ort einer Sichtung in sozialen Medien: Das kann Wilderern helfen. Schalte die Ortungsfunktion deiner Fotos aus.'],
+ghepardo:['Gepard','Südliche Serengeti-Ebenen, Ndutu','Das schnellste Landsäugetier: über 100 km/h, aber nur für wenige Sekunden. Er jagt tagsüber, um Löwen und Hyänen aus dem Weg zu gehen.','Erreicht über 100 km/h, hält den Sprint aber nur wenige Sekunden durch.','Umzingle ihn niemals mit Fahrzeugen: Er könnte seine Beute verlieren oder seine Jungen zurücklassen.'],
+iena:['Tüpfelhyäne','Ngorongoro, Serengeti','Eine geschickte Jägerin, nicht nur Aasfresserin. Im Clan haben die Weibchen das Sagen.','In ihren Clans herrschen die Weibchen, und sie jagt viel mehr, als man denkt.','Lass im Camp niemals Essen oder Abfall vor dem Zelt liegen.'],
+licaone:['Afrikanischer Wildhund','Nyerere (ehemals Selous), Ruaha','Jedes Tier hat ein einzigartiges, geflecktes Fell. Die Rudel arbeiten eng zusammen und gehören zu den erfolgreichsten Jägern Afrikas.','Jedes Tier hat ein einzigartiges Fleckenmuster, wie ein Fingerabdruck.','Erzähl deinem Guide von deiner Sichtung: Meldungen helfen Monitoring-Projekten.'],
+sciacallo:['Schabrackenschakal','Ngorongoro, Serengeti','Gut zu erkennen am dunklen, silbrigen „Sattel“ auf dem Rücken. Lebt in festen Paaren.','Hat einen dunklen, silbrigen Sattel auf dem Rücken und lebt in festen Paaren.',''],
+caracal:['Karakal','Ngorongoro, Serengeti, Ruaha (selten zu sehen)','Eine wendige Katze mit langen schwarzen Ohrpinseln. Sie springt hoch, um Vögel im Flug zu fangen.','Hat lange schwarze Ohrpinsel und springt, um Vögel im Flug zu fangen.',''],
+serval:['Serval','Ngorongoro-Krater, Serengeti','Sehr lange Beine und riesige Ohren, um Nagetiere im hohen Gras zu hören.','Lauscht mit riesigen Ohren nach Nagern im hohen Gras und springt dann zu.',''],
+giraffa:['Massai-Giraffe','Tarangire, Serengeti, Manyara, Ruaha','Das Nationaltier Tansanias. Ihre Flecken haben gezackte, blattförmige Ränder.','Sie ist das Nationaltier Tansanias.','Motor aus und leise sprechen: Oft kommen sie von selbst näher.'],
+zebra:['Steppenzebra','Serengeti, Ngorongoro, Tarangire','Die Streifen jedes Zebras sind einzigartig. Es zieht mit den Gnus in der Großen Migration.','Jedes Tier hat ein einzigartiges Streifenmuster.',''],
+gnu:['Streifengnu','Serengeti, entlang der Großen Migration','Mehr als eine Million Gnus ziehen jedes Jahr im Kreis zwischen Serengeti und Masai Mara.','Mehr als eine Million von ihnen ziehen jedes Jahr in der Großen Migration.','Blockiere an Flussüberquerungen nie die Stellen, an denen sie ins Wasser gehen.'],
+ippopotamo:['Flusspferd','Serengeti (Retima Hippo Pool), Ruaha, Nyerere','Verbringt den Tag im Wasser und geht nachts zum Grasen an Land. Eines der gefährlichsten Tiere Afrikas.','Verbringt den Tag im Wasser und grast nachts an Land.','Stell dich niemals zwischen ein Flusspferd und das Wasser.'],
+facocero:['Warzenschwein','Fast alle Parks','Läuft mit senkrecht aufgestelltem Schwanz wie eine Antenne und kniet sich zum Fressen hin.','Läuft mit hoch aufgestelltem Schwanz und kniet sich zum Fressen hin.',''],
+impala:['Impala','Tarangire, Ruaha, Manyara, Serengeti','Eine elegante Antilope, berühmt für spektakuläre Sprünge, die Raubtiere verwirren.','Macht spektakuläre Sprünge, etwa 3 Meter hoch, um Raubtiere zu verwirren.',''],
+thomson:['Thomson-Gazelle','Serengeti, Ngorongoro','Eine kleine Gazelle mit einem schwarzen Band an den Flanken. Ihr Schwanz wedelt fast ununterbrochen.','Hat ein schwarzes Band an den Flanken und wedelt ständig mit dem Schwanz.',''],
+eland:['Elenantilope','Serengeti, Ngorongoro, Ruaha','Die größte Antilope der Welt: Bullen können über 900 kg wiegen und springen trotzdem mühelos.','Sie ist die größte Antilope der Welt.',''],
+dikdik:['Kirk-Dikdik','Tarangire, Serengeti, Manyara','Eine winzige Antilope von etwa 5 kg. Lebt in treuen Paaren und markiert ihr Revier mit Drüsen an den Augen.','Wiegt etwa 5 kg und lebt in treuen Paaren.',''],
+topi:['Topi','Serengeti','Steht oft auf Termitenhügeln, um die Ebene zu überblicken.','Nutzt Termitenhügel als Aussichtstürme.',''],
+waterbuck:['Wasserbock','Arusha, Tarangire, Serengeti, Ruaha','Eine zottelige Antilope, die nie weit vom Wasser entfernt ist. Kommen Raubtiere zu nah, flüchtet sie ins Wasser.','Eine zottelige Antilope, die vor Raubtieren ins Wasser flüchtet.',''],
+babbuino:['Pavian','Lake Manyara, Tarangire, die meisten Parks','In Tansania leben Anubis- und Steppenpaviane. Sie leben in großen Trupps mit komplexen Rangordnungen; der Lake Manyara ist für seine großen Trupps bekannt.','Lebt in großen Trupps: Der Lake Manyara ist für sie bekannt.','Füttere sie niemals: An Menschen gewöhnte Paviane werden aggressiv und oft getötet.'],
+vervet:['Grünmeerkatze','Fast überall, auch an Lodges und Camps','Nutzt unterschiedliche Warnrufe für Adler, Leoparden und Schlangen.','Hat verschiedene Warnrufe für Adler, Leoparden und Schlangen.',''],
+scimpanze:['Schimpanse','Gombe Stream und Mahale Mountains am Tanganjikasee','Benutzt Werkzeuge, etwa Zweige, um Termiten zu „angeln“. Jane Goodall begann ihre Forschung in Gombe im Jahr 1960.','Benutzt Zweige als Werkzeug, um Termiten zu angeln.','Wenn du erkältet bist oder Fieber hast, verzichte auf das Trekking: Menschliche Krankheiten sind eine ernste Gefahr für sie.'],
+struzzo:['Strauß','Serengeti, Ngorongoro, Tarangire','Der größte Vogel der Welt. Er kann nicht fliegen, läuft aber bis zu etwa 70 km/h schnell.','Kann nicht fliegen, läuft aber bis zu etwa 70 km/h.',''],
+gru:['Grauhals-Kronenkranich','Ngorongoro, Serengeti, Manyara','Trägt eine Krone aus goldenen Federn und tanzt bei der Balz mit Sprüngen und ausgebreiteten Flügeln.','Trägt eine goldene Federkrone und tanzt bei der Balz.',''],
+bucero:['Kaffernhornrabe','Serengeti, Ruaha, Tarangire','Ein großer schwarzer Vogel mit leuchtend roter Kehlhaut. Er jagt zu Fuß.','Jagt zu Fuß am Boden und hat eine leuchtend rote Kehle.',''],
+fenicottero:['Zwergflamingo','Lake Natron, Lake Manyara, Ngorongoro','Seine rosa Farbe stammt von den Algen, die er frisst. Der Lake Natron ist sein wichtigstes Brutgebiet.','Seine rosa Federn verdankt er den Algen, die er frisst.','Nähere dich Kolonien nie zu Fuß: Störungen können Vögel dazu bringen, ihre Nester aufzugeben.'],
+ghiandaia:['Gabelracke','Fast alle Parks','Einer der meistfotografierten Vögel Afrikas, mit fliederfarbener Brust und türkisen Flügeln.','Hat eine fliederfarbene Brust und türkise Flügel.',''],
+serpentario:['Sekretär','Serengeti, Ngorongoro','Ein langbeiniger Greifvogel, der zu Fuß jagt und Schlangen mit kräftigen Tritten tötet.','Tötet Schlangen mit kräftigen Tritten.',''],
+inseparabile:['Schwarzköpfchen','Tarangire','Ein kleiner Papagei mit gelbem Halsband und dunklem Kopf. Er ist endemisch: In freier Natur lebt er nur in Tansania.','Er ist endemisch: In freier Natur lebt er nur in Tansania.',''],
+aquila:['Schreiseeadler','Lake Manyara, Ruaha, Nyerere','Weißer Kopf und kastanienbrauner Körper. Sein Ruf ist einer der typischen Klänge Afrikas.','Sein Ruf ist einer der typischen Klänge Afrikas.',''],
+coccodrillo:['Nilkrokodil','Flüsse Grumeti und Mara (Serengeti), Ruaha, Nyerere','Während der Migration lauert es an den Flussübergängen auf die Gnus.','Lauert während der Migration in den Flüssen auf Gnus.',''],
+varano:['Nilwaran','Fluss- und Seeufer','Die größte Echse Afrikas: ein guter Schwimmer, der sogar Krokodileier frisst.','Er ist die größte Echse Afrikas.','']};
+const TXFR={
+leone:['Lion','Serengeti, Ngorongoro, Tarangire, Ruaha','Le seul félin qui vit en groupe, la troupe, menée par des femelles apparentées. Il peut se reposer jusqu’à 20 heures par jour.','Se repose jusqu’à 20 heures par jour et vit en groupes menés par des femelles.','Pendant une chasse, ne demandez pas au guide de s’approcher : le dérangement peut faire échouer la chasse.'],
+leopardo:['Léopard','Serengeti (secteur de Seronera), Ruaha, Tarangire','Solitaire et surtout nocturne. Il hisse ses proies dans les arbres pour les protéger des lions et des hyènes.','Solitaire, il hisse ses proies dans les arbres pour les soustraire à ses rivaux.','S’il est dans un arbre, gardez vos distances et ne créez pas d’attroupement de véhicules.'],
+elefante:['Éléphant d’Afrique','Tarangire, Ruaha, Serengeti, Nyerere','Le plus grand animal terrestre. Les familles sont menées par la femelle la plus âgée, la matriarche. Le braconnage pour l’ivoire reste une menace sérieuse.','Ses familles sont menées par la femelle la plus âgée, la matriarche.','S’il agite les oreilles ou barrit, il est nerveux : laissez le guide reculer calmement. N’achetez jamais d’ivoire.'],
+bufalo:['Buffle d’Afrique','Ngorongoro, Serengeti, Ruaha, Nyerere','Il forme des troupeaux de plusieurs centaines de têtes. Les vieux mâles solitaires, les « dagga boys », comptent parmi les animaux les plus imprévisibles de la savane.','Ses vieux mâles solitaires sont surnommés « dagga boys ».','Lors des safaris à pied, suivez toujours les consignes du ranger.'],
+rinoceronte:['Rhinocéros noir','Cratère du Ngorongoro, Serengeti (secteur de Moru)','Sa lèvre supérieure pointue lui sert à saisir feuilles et rameaux. Il survit grâce à une protection armée et à une surveillance constante.','Il a une lèvre supérieure pointue, idéale pour saisir rameaux et feuilles.','Ne publiez jamais la position exacte d’une observation sur les réseaux sociaux : cela peut aider les braconniers. Désactivez la géolocalisation de vos photos.'],
+ghepardo:['Guépard','Plaines du sud du Serengeti, Ndutu','Le mammifère terrestre le plus rapide : plus de 100 km/h, mais seulement quelques secondes. Il chasse de jour pour éviter lions et hyènes.','Dépasse les 100 km/h mais ne tient son sprint que quelques secondes.','Ne l’encerclez jamais avec les véhicules : il pourrait perdre sa proie ou abandonner ses petits.'],
+iena:['Hyène tachetée','Ngorongoro, Serengeti','Une chasseuse habile, pas seulement une charognarde. Dans le clan, ce sont les femelles qui dominent.','Dans ses clans, les femelles dominent, et elle chasse bien plus qu’on ne le croit.','Au camp, ne laissez jamais de nourriture ni de déchets devant la tente.'],
+licaone:['Lycaon','Nyerere (ex-Selous), Ruaha','Chaque individu a un pelage tacheté unique. Les meutes sont très coopératives et comptent parmi les chasseurs les plus efficaces d’Afrique.','Chaque individu a un pelage tacheté unique, comme une empreinte digitale.','Signalez votre observation à votre guide : ces informations aident les projets de suivi.'],
+sciacallo:['Chacal à chabraque','Ngorongoro, Serengeti','Facile à reconnaître à sa « selle » sombre et argentée sur le dos. Il vit en couples stables.','Il a une selle sombre et argentée sur le dos et vit en couples stables.',''],
+caracal:['Caracal','Ngorongoro, Serengeti, Ruaha (difficile à voir)','Un félin agile aux longues touffes noires sur les oreilles. Il bondit très haut pour attraper les oiseaux en vol.','Il a de longues touffes noires aux oreilles et bondit pour attraper les oiseaux en vol.',''],
+serval:['Serval','Cratère du Ngorongoro, Serengeti','De très longues pattes et d’immenses oreilles pour entendre les rongeurs dans les hautes herbes.','Il écoute les rongeurs dans les hautes herbes avec d’immenses oreilles, puis bondit.',''],
+giraffa:['Girafe masaï','Tarangire, Serengeti, Manyara, Ruaha','L’animal national de la Tanzanie. Ses taches ont des bords dentelés, en forme de feuille.','C’est l’animal national de la Tanzanie.','Moteur coupé et voix basse : elles s’approchent souvent d’elles-mêmes.'],
+zebra:['Zèbre des plaines','Serengeti, Ngorongoro, Tarangire','Les rayures de chaque zèbre sont uniques. Il voyage avec les gnous lors de la Grande Migration.','Chaque individu a un motif de rayures unique.',''],
+gnu:['Gnou bleu','Serengeti, au fil de la Grande Migration','Plus d’un million de gnous font chaque année une boucle entre le Serengeti et le Masai Mara.','Plus d’un million d’entre eux se déplacent chaque année lors de la Grande Migration.','Aux traversées de rivière, ne bloquez jamais les endroits où ils entrent dans l’eau.'],
+ippopotamo:['Hippopotame','Serengeti (Retima Hippo Pool), Ruaha, Nyerere','Il passe la journée dans l’eau et sort la nuit pour brouter. C’est l’un des animaux les plus dangereux d’Afrique.','Il passe la journée dans l’eau et sort la nuit pour brouter.','Ne vous placez jamais entre un hippopotame et l’eau.'],
+facocero:['Phacochère','Presque tous les parcs','Il court la queue dressée comme une antenne et s’agenouille pour manger.','Il court la queue dressée et s’agenouille pour manger.',''],
+impala:['Impala','Tarangire, Ruaha, Manyara, Serengeti','Une antilope élégante, célèbre pour ses bonds spectaculaires qui désorientent les prédateurs.','Fait des bonds spectaculaires, jusqu’à environ 3 mètres de haut, pour désorienter les prédateurs.',''],
+thomson:['Gazelle de Thomson','Serengeti, Ngorongoro','Une petite gazelle avec une bande noire sur les flancs. Sa queue s’agite presque sans arrêt.','Elle a une bande noire sur les flancs et agite sans cesse la queue.',''],
+eland:['Éland du Cap','Serengeti, Ngorongoro, Ruaha','La plus grande antilope du monde : les mâles peuvent dépasser 900 kg et sautent pourtant avec aisance.','C’est la plus grande antilope du monde.',''],
+dikdik:['Dik-dik de Kirk','Tarangire, Serengeti, Manyara','Une minuscule antilope d’environ 5 kg. Elle vit en couples fidèles et marque son territoire avec des glandes près des yeux.','Pèse environ 5 kg et vit en couples fidèles.',''],
+topi:['Topi','Serengeti','Il se tient souvent sur les termitières pour surveiller la plaine.','Il utilise les termitières comme tours de guet.',''],
+waterbuck:['Cobe à croissant','Arusha, Tarangire, Serengeti, Ruaha','Une antilope au pelage hirsute, jamais loin de l’eau. Quand les prédateurs approchent, elle s’y réfugie.','Une antilope hirsute qui se réfugie dans l’eau pour échapper aux prédateurs.',''],
+babbuino:['Babouin','Lac Manyara, Tarangire, la plupart des parcs','La Tanzanie abrite des babouins olive et des babouins jaunes. Ils vivent en grandes troupes très hiérarchisées ; le lac Manyara est célèbre pour ses grandes troupes.','Vit en grandes troupes : le lac Manyara est célèbre pour elles.','Ne les nourrissez jamais : les babouins habitués aux humains deviennent agressifs et sont souvent abattus.'],
+vervet:['Vervet','Presque partout, même près des lodges et des camps','Il utilise des cris d’alarme différents pour les aigles, les léopards et les serpents.','Il a des cris d’alarme différents pour les aigles, les léopards et les serpents.',''],
+scimpanze:['Chimpanzé','Gombe Stream et Mahale Mountains, au bord du lac Tanganyika','Il utilise des outils, comme des brindilles pour « pêcher » les termites. Jane Goodall a commencé ses recherches à Gombe en 1960.','Il utilise des brindilles comme outils pour pêcher les termites.','Si vous êtes enrhumé ou fiévreux, renoncez au trek : les maladies humaines sont un vrai danger pour eux.'],
+struzzo:['Autruche','Serengeti, Ngorongoro, Tarangire','Le plus grand oiseau du monde. Elle ne vole pas mais court jusqu’à environ 70 km/h.','Elle ne vole pas mais court jusqu’à environ 70 km/h.',''],
+gru:['Grue royale','Ngorongoro, Serengeti, Manyara','Elle porte une couronne de plumes dorées et danse lors de la parade, en bondissant ailes ouvertes.','Elle porte une couronne de plumes dorées et danse pour séduire.',''],
+bucero:['Bucorve du Sud','Serengeti, Ruaha, Tarangire','Un grand oiseau noir à la peau de la gorge rouge vif. Il chasse en marchant.','Il chasse en marchant au sol et a la gorge rouge vif.',''],
+fenicottero:['Flamant nain','Lac Natron, lac Manyara, Ngorongoro','Sa couleur rose vient des algues qu’il mange. Le lac Natron est son principal site de reproduction.','Ses plumes roses viennent des algues qu’il mange.','N’approchez jamais des colonies à pied : le dérangement peut pousser les oiseaux à abandonner leurs nids.'],
+ghiandaia:['Rollier à longs brins','Presque tous les parcs','L’un des oiseaux les plus photographiés d’Afrique, à la poitrine lilas et aux ailes turquoise.','Il a la poitrine lilas et les ailes turquoise.',''],
+serpentario:['Messager sagittaire','Serengeti, Ngorongoro','Un rapace aux longues pattes qui chasse à pied et tue les serpents à grands coups de pattes.','Il tue les serpents à grands coups de pattes.',''],
+inseparabile:['Inséparable masqué','Tarangire','Un petit perroquet au collier jaune et à la tête sombre. Il est endémique : à l’état sauvage, il ne vit qu’en Tanzanie.','Il est endémique : à l’état sauvage, il ne vit qu’en Tanzanie.',''],
+aquila:['Pygargue vocifère','Lac Manyara, Ruaha, Nyerere','Tête blanche et corps châtain. Son cri est l’un des sons emblématiques de l’Afrique.','Son cri est l’un des sons emblématiques de l’Afrique.',''],
+coccodrillo:['Crocodile du Nil','Rivières Grumeti et Mara (Serengeti), Ruaha, Nyerere','Pendant la migration, il guette les gnous aux traversées de rivière.','Il guette les gnous dans les rivières pendant la migration.',''],
+varano:['Varan du Nil','Berges des rivières et des lacs','Le plus grand lézard d’Afrique : un bon nageur qui mange même des œufs de crocodile.','C’est le plus grand lézard d’Afrique.','']};
+const BASE=[["leone", "Simba", "Panthera leo", "big5", "VU", 30], ["leopardo", "Chui", "Panthera pardus", "big5", "VU", 40], ["elefante", "Tembo", "Loxodonta africana", "big5", "EN", 20], ["bufalo", "Nyati", "Syncerus caffer", "big5", "NT", 15], ["rinoceronte", "Kifaru", "Diceros bicornis", "big5", "CR", 100], ["ghepardo", "Duma", "Acinonyx jubatus", "pred", "VU", 40], ["iena", "Fisi", "Crocuta crocuta", "pred", "LC", 15], ["licaone", "Mbwa mwitu", "Lycaon pictus", "pred", "EN", 80], ["sciacallo", "Mbweha", "Lupulella mesomelas", "pred", "LC", 10], ["caracal", "Simbamangu", "Caracal caracal", "pred", "LC", 80], ["serval", "Mondo", "Leptailurus serval", "pred", "LC", 40], ["giraffa", "Twiga", "Giraffa camelopardalis tippelskirchi", "erb", "EN", 15], ["zebra", "Punda milia", "Equus quagga", "erb", "NT", 10], ["gnu", "Nyumbu", "Connochaetes taurinus", "erb", "LC", 10], ["ippopotamo", "Kiboko", "Hippopotamus amphibius", "erb", "VU", 15], ["facocero", "Ngiri", "Phacochoerus africanus", "erb", "LC", 5], ["impala", "Swala pala", "Aepyceros melampus", "erb", "LC", 5], ["thomson", "Swala tomi", "Eudorcas thomsonii", "erb", "NT", 10], ["eland", "Pofu", "Taurotragus oryx", "erb", "LC", 20], ["dikdik", "Digidigi", "Madoqua kirkii", "erb", "LC", 15], ["topi", "Nyamera", "Damaliscus lunatus", "erb", "LC", 10], ["waterbuck", "Kuro", "Kobus ellipsiprymnus", "erb", "LC", 15], ["babbuino", "Nyani", "Papio anubis, P. cynocephalus", "prim", "LC", 5], ["vervet", "Tumbili", "Chlorocebus pygerythrus", "prim", "LC", 5], ["scimpanze", "Sokwe", "Pan troglodytes", "prim", "EN", 80], ["struzzo", "Mbuni", "Struthio camelus", "ucc", "LC", 10], ["gru", "Korongo", "Balearica regulorum", "ucc", "EN", 20], ["bucero", "Mumbi", "Bucorvus leadbeateri", "ucc", "VU", 40], ["fenicottero", "Heroe", "Phoeniconaias minor", "ucc", "NT", 20], ["ghiandaia", "", "Coracias caudatus", "ucc", "LC", 10], ["serpentario", "", "Sagittarius serpentarius", "ucc", "EN", 40], ["inseparabile", "", "Agapornis personatus", "ucc", "LC", 30], ["aquila", "Furukombe", "Haliaeetus vocifer", "ucc", "LC", 15], ["coccodrillo", "Mamba", "Crocodylus niloticus", "rett", "LC", 15], ["varano", "Kenge", "Varanus niloticus", "rett", "LC", 10]];
+const TXEN={"leone": ["Lion", "Serengeti, Ngorongoro, Tarangire, Ruaha", "The only cat that lives in groups, called prides, led by related females. It can rest up to 20 hours a day.", "Rests up to 20 hours a day and lives in groups led by females.", "During a hunt, don't ask your guide to move closer: disturbance can make the hunt fail."], "leopardo": ["Leopard", "Serengeti (Seronera area), Ruaha, Tarangire", "Solitary and mostly nocturnal. It drags prey up into trees to keep it away from lions and hyenas.", "Solitary, it hauls its prey up trees to keep it from rivals.", "If it is up a tree, keep your distance and don't crowd it with vehicles."], "elefante": ["African elephant", "Tarangire, Ruaha, Serengeti, Nyerere", "The largest land animal. Families are led by the oldest female, the matriarch. Poaching for ivory is still a serious threat.", "Its families are led by the oldest female, the matriarch.", "Ear flapping or trumpeting means it is nervous: let the guide back away calmly. Never buy ivory."], "bufalo": ["African buffalo", "Ngorongoro, Serengeti, Ruaha, Nyerere", "Forms herds of hundreds. Old solitary bulls, known as dagga boys, are among the most unpredictable animals on the savanna.", "Its old solitary males are known as dagga boys.", "On walking safaris, always follow the ranger's instructions."], "rinoceronte": ["Black rhino", "Ngorongoro Crater, Serengeti (Moru area)", "Its pointed upper lip grabs leaves and twigs. It survives thanks to armed protection and constant monitoring.", "Has a pointed upper lip, perfect for grabbing twigs and leaves.", "Never post the exact location of a sighting on social media: it can help poachers. Turn off geotagging on your photos."], "ghepardo": ["Cheetah", "Southern Serengeti plains, Ndutu", "The fastest land mammal: over 100 km/h, but only for a few seconds. It hunts by day to avoid lions and hyenas.", "Tops 100 km/h but can only hold the sprint for a few seconds.", "Never surround it with vehicles: it may lose its prey or abandon its cubs."], "iena": ["Spotted hyena", "Ngorongoro, Serengeti", "A skilled hunter, not just a scavenger. Females are in charge of the clan.", "Females rule its clans, and it hunts far more than people think.", "At camp, never leave food or rubbish outside your tent."], "licaone": ["African wild dog", "Nyerere (formerly Selous), Ruaha", "Every individual has a unique patchwork coat. Packs are highly cooperative and among Africa's most successful hunters.", "Every individual has a unique patchy coat, like a fingerprint.", "Share your sighting with your guide: reports help monitoring projects."], "sciacallo": ["Black-backed jackal", "Ngorongoro, Serengeti", "Easy to recognise by the dark silvery \"saddle\" on its back. Lives in stable pairs.", "Has a dark silvery saddle on its back and lives in stable pairs.", ""], "caracal": ["Caracal", "Ngorongoro, Serengeti, Ruaha (hard to spot)", "An agile cat with long black ear tufts. It leaps high to catch birds in flight.", "Has long black ear tufts and leaps to catch birds in flight.", ""], "serval": ["Serval", "Ngorongoro Crater, Serengeti", "Very long legs and huge ears for hearing rodents in tall grass.", "Listens for rodents in tall grass with huge ears, then pounces.", ""], "giraffa": ["Masai giraffe", "Tarangire, Serengeti, Manyara, Ruaha", "Tanzania's national animal. Its spots have jagged, leaf-shaped edges.", "It is Tanzania's national animal.", "Engine off and voices low: they often come closer on their own."], "zebra": ["Plains zebra", "Serengeti, Ngorongoro, Tarangire", "Every zebra's stripes are unique. It travels with the wildebeest in the Great Migration.", "Every individual has a unique stripe pattern.", ""], "gnu": ["Wildebeest", "Serengeti, following the Great Migration", "More than a million wildebeest loop between the Serengeti and the Masai Mara every year.", "More than a million of them move each year in the Great Migration.", "At river crossings, never block the spots where they enter the water."], "ippopotamo": ["Hippo", "Serengeti (Retima Hippo Pool), Ruaha, Nyerere", "Spends the day in water and comes out at night to graze. One of Africa's most dangerous animals.", "Spends the day in water and comes out at night to graze.", "Never get between a hippo and the water."], "facocero": ["Warthog", "Almost every park", "Runs with its tail straight up like an antenna and kneels down to eat.", "Runs with its tail straight up and kneels to eat.", ""], "impala": ["Impala", "Tarangire, Ruaha, Manyara, Serengeti", "An elegant antelope, famous for spectacular leaps that confuse predators.", "Makes spectacular leaps, up to about 3 metres high, to confuse predators.", ""], "thomson": ["Thomson's gazelle", "Serengeti, Ngorongoro", "A small gazelle with a black band along its sides. Its tail flicks almost non-stop.", "Has a black band along its sides and flicks its tail non-stop.", ""], "eland": ["Eland", "Serengeti, Ngorongoro, Ruaha", "The world's largest antelope: males can top 900 kg, yet they jump with ease.", "It is the largest antelope in the world.", ""], "dikdik": ["Kirk's dik-dik", "Tarangire, Serengeti, Manyara", "A tiny antelope of about 5 kg. Lives in faithful pairs and marks territory with glands near its eyes.", "Weighs about 5 kg and lives in faithful pairs.", ""], "topi": ["Topi", "Serengeti", "Often stands on top of termite mounds to watch over the plains.", "Uses termite mounds as lookout towers.", ""], "waterbuck": ["Waterbuck", "Arusha, Tarangire, Serengeti, Ruaha", "A shaggy antelope that is never far from water. When predators come close, it will wade in to escape.", "A shaggy antelope that wades into water to escape predators.", ""], "babbuino": ["Baboon", "Lake Manyara, Tarangire, most parks", "Tanzania is home to olive and yellow baboons. They live in large troops with complex hierarchies, and Lake Manyara is famous for its big troops.", "Lives in large troops: Lake Manyara is famous for them.", "Never feed them: baboons used to people turn aggressive and are often shot."], "vervet": ["Vervet monkey", "Almost everywhere, even around lodges and camps", "Uses different alarm calls for eagles, leopards and snakes.", "Uses different alarm calls for eagles, leopards and snakes.", ""], "scimpanze": ["Chimpanzee", "Gombe Stream and Mahale Mountains, on Lake Tanganyika", "Uses tools, such as twigs to \"fish\" for termites. Jane Goodall began her research at Gombe in 1960.", "Uses twigs as tools to fish for termites.", "If you have a cold or fever, skip the trek: human illnesses are a serious danger to them."], "struzzo": ["Ostrich", "Serengeti, Ngorongoro, Tarangire", "The world's largest bird. It cannot fly but runs at up to about 70 km/h.", "Cannot fly, but runs at up to about 70 km/h.", ""], "gru": ["Grey crowned crane", "Ngorongoro, Serengeti, Manyara", "Wears a crown of golden feathers and dances, leaping with open wings, during courtship.", "Wears a golden feather crown and dances to court.", ""], "bucero": ["Southern ground hornbill", "Serengeti, Ruaha, Tarangire", "A big black bird with bright red throat skin. It hunts on foot.", "Hunts walking on the ground and has a bright red throat.", ""], "fenicottero": ["Lesser flamingo", "Lake Natron, Lake Manyara, Ngorongoro", "Its pink colour comes from the algae it eats. Lake Natron is its main breeding site.", "Its pink feathers come from the algae it eats.", "Never approach colonies on foot: disturbance can make birds abandon their nests."], "ghiandaia": ["Lilac-breasted roller", "Almost every park", "One of Africa's most photographed birds, with a lilac breast and turquoise wings.", "Has a lilac breast and turquoise wings.", ""], "serpentario": ["Secretarybird", "Serengeti, Ngorongoro", "A long-legged raptor that hunts on foot and kills snakes with powerful kicks.", "Kills snakes with powerful kicks.", ""], "inseparabile": ["Yellow-collared lovebird", "Tarangire", "A small parrot with a yellow collar and dark head. It is endemic: in the wild it lives only in Tanzania.", "It is endemic: in the wild it lives only in Tanzania.", ""], "aquila": ["African fish eagle", "Lake Manyara, Ruaha, Nyerere", "White head and chestnut body. Its call is one of the signature sounds of Africa.", "Its call is one of the signature sounds of Africa.", ""], "coccodrillo": ["Nile crocodile", "Grumeti and Mara rivers (Serengeti), Ruaha, Nyerere", "During the migration it waits for wildebeest at the river crossings.", "Waits for wildebeest in the rivers during the migration.", ""], "varano": ["Nile monitor", "Riverbanks and lakeshores", "Africa's largest lizard: a strong swimmer that even eats crocodile eggs.", "It is Africa's largest lizard.", ""]};
+BASE.push(['sengi','','Macroscelidea','mam',null,40],['antlion','','Myrmeleontidae','ins',null,30],['beetle','','Oryctes spp.','ins',null,30],['weaver','','Bubalornis niger','ucc','LC',15],['tortoise','','Stigmochelys pardalis','rett','LC',30],['vulture','','Gyps africanus','ucc','CR',20],['marabou','','Leptoptilos crumenifer','ucc','LC',10],['pangolin','Kakakuona','Smutsia temminckii','mam','VU',100],['aardvark','Muhanga','Orycteropus afer','mam','LC',100]);
+Object.assign(TXEN,{
+sengi:['Elephant shrew (sengi)','Tarangire, Serengeti, Ruaha (look in dry undergrowth)','A tiny insect-eater with a long, flexible nose. Despite its name it is not a shrew: its closest relatives include elephants.','Not a shrew at all: its closest relatives include elephants.',''],
+antlion:['Antlion','Sandy ground in almost every park, often near lodges','Its larva digs a cone-shaped pit in sand and waits at the bottom for ants to slip in. The adult looks like a delicate dragonfly.','Its larva digs a sand trap and waits for ants to fall in.',''],
+beetle:['Rhinoceros beetle','Woodland in most parks; most active at night','A large beetle whose males carry a horn like a tiny rhino. For its size, it is one of the strongest animals on Earth.','Its males carry a horn like a tiny rhinoceros.',''],
+weaver:['Red-billed buffalo weaver','Tarangire, Ruaha, Serengeti','A black weaver with a red bill that builds big, messy communal nests of thorny twigs, often in baobabs and acacias.','Builds big, messy communal nests of thorny twigs.',''],
+tortoise:['Leopard tortoise','Serengeti, Ngorongoro, Tarangire','Its spotted shell gives it its name. It grazes on grasses and can live for decades.','Its shell is patterned like a leopard.','If it is crossing the track, wait. Never pick it up: stress can make it lose precious water.'],
+vulture:['White-backed vulture','Serengeti, Ngorongoro, Tarangire, Ruaha','Nature\'s clean-up crew: by eating carcasses, vultures stop diseases from spreading. Poisoning has made this species critically endangered.','Nature\'s clean-up crew, now critically endangered by poisoning.','At a carcass, keep the vehicle back so vultures can feed.'],
+marabou:['Marabou stork','Serengeti, Lake Manyara, Ruaha, near rivers and towns','A huge stork with one of the largest wingspans of any land bird. It often scavenges alongside vultures.','A giant stork with one of the largest wingspans of any land bird.',''],
+pangolin:['Ground pangolin','Serengeti, Ruaha, Tarangire (very rare, mostly at night)','Its scales are made of keratin, like our nails, and it rolls into a ball when threatened. Pangolins are among the most trafficked mammals in the world.','Covered in keratin scales, it rolls into a ball when threatened.','A pangolin sighting is precious: never share its location, and keep lights and noise low.'],
+aardvark:['Aardvark','Serengeti, Tarangire, Ruaha (night drives)','A nocturnal digger that feeds on ants and termites. The burrows it leaves behind become homes for many other animals.','Its abandoned burrows become homes for many other animals.','']});
+Object.assign(TXDE,{
+sengi:['Rüsselspringer','Tarangire, Serengeti, Ruaha (im trockenen Unterholz suchen)','Ein winziger Insektenfresser mit langer, beweglicher Nase. Trotz seines englischen Namens „Elefantenspitzmaus“ ist er keine Spitzmaus: Zu seinen nächsten Verwandten gehören die Elefanten.','Gar keine Spitzmaus: Zu seinen nächsten Verwandten gehören die Elefanten.',''],
+antlion:['Ameisenlöwe','Sandböden in fast allen Parks, oft in der Nähe von Lodges','Seine Larve gräbt einen Trichter in den Sand und wartet am Grund, bis Ameisen hineinrutschen. Das erwachsene Tier ähnelt einer zarten Libelle.','Seine Larve gräbt eine Sandfalle und wartet, bis Ameisen hineinfallen.',''],
+beetle:['Nashornkäfer','Wälder in den meisten Parks; vor allem nachts aktiv','Ein großer Käfer, dessen Männchen ein Horn wie ein kleines Nashorn tragen. Gemessen an seiner Größe gehört er zu den stärksten Tieren der Erde.','Seine Männchen tragen ein Horn wie ein winziges Nashorn.',''],
+weaver:['Büffelweber','Tarangire, Ruaha, Serengeti','Ein schwarzer Weber mit rotem Schnabel, der große, unordentliche Gemeinschaftsnester aus dornigen Zweigen baut, oft in Baobabs und Akazien.','Baut große, unordentliche Gemeinschaftsnester aus dornigen Zweigen.',''],
+tortoise:['Pantherschildkröte','Serengeti, Ngorongoro, Tarangire','Ihr gefleckter Panzer gab ihr den Namen. Sie frisst Gräser und kann Jahrzehnte alt werden.','Ihr Panzer ist gemustert wie ein Leopard.','Überquert sie den Weg, warte. Heb sie niemals hoch: Stress kann sie wertvolles Wasser verlieren lassen.'],
+vulture:['Weißrückengeier','Serengeti, Ngorongoro, Tarangire, Ruaha','Die Gesundheitspolizei der Natur: Indem Geier Kadaver fressen, verhindern sie die Ausbreitung von Krankheiten. Vergiftungen haben diese Art vom Aussterben bedroht.','Die Gesundheitspolizei der Natur, heute durch Vergiftungen vom Aussterben bedroht.','Halte das Fahrzeug an einem Kadaver auf Abstand, damit die Geier fressen können.'],
+marabou:['Marabu','Serengeti, Lake Manyara, Ruaha, an Flüssen und in Ortschaften','Ein riesiger Storch mit einer der größten Flügelspannweiten aller Landvögel. Er frisst oft zusammen mit Geiern an Kadavern.','Ein Riesenstorch mit einer der größten Flügelspannweiten aller Landvögel.',''],
+pangolin:['Steppenschuppentier','Serengeti, Ruaha, Tarangire (sehr selten, meist nachts)','Seine Schuppen bestehen aus Keratin wie unsere Nägel, und bei Gefahr rollt es sich zu einer Kugel. Schuppentiere gehören zu den am häufigsten geschmuggelten Säugetieren der Welt.','Mit Keratinschuppen bedeckt, rollt es sich bei Gefahr zu einer Kugel.','Eine Schuppentier-Sichtung ist kostbar: Teile nie den Ort und halte Licht und Lärm gering.'],
+aardvark:['Erdferkel','Serengeti, Tarangire, Ruaha (Nachtfahrten)','Ein nachtaktiver Gräber, der sich von Ameisen und Termiten ernährt. Seine verlassenen Baue werden zum Zuhause vieler anderer Tiere.','Seine verlassenen Baue werden zum Zuhause vieler anderer Tiere.','']});
+Object.assign(TXFR,{
+sengi:['Musaraigne à trompe (sengi)','Tarangire, Serengeti, Ruaha (cherchez dans les broussailles sèches)','Un minuscule insectivore au long nez mobile. Malgré son nom, ce n’est pas une musaraigne : les éléphants font partie de ses plus proches parents.','Pas une musaraigne du tout : les éléphants font partie de ses plus proches parents.',''],
+antlion:['Fourmilion','Sols sableux dans presque tous les parcs, souvent près des lodges','Sa larve creuse un entonnoir dans le sable et attend au fond que des fourmis y glissent. L’adulte ressemble à une libellule délicate.','Sa larve creuse un piège dans le sable et attend que les fourmis y tombent.',''],
+beetle:['Scarabée rhinocéros','Zones boisées de la plupart des parcs ; surtout actif la nuit','Un grand scarabée dont les mâles portent une corne comme un petit rhinocéros. Pour sa taille, c’est l’un des animaux les plus forts du monde.','Ses mâles portent une corne comme un minuscule rhinocéros.',''],
+weaver:['Alecto à bec rouge','Tarangire, Ruaha, Serengeti','Un tisserin noir au bec rouge qui construit de grands nids collectifs en désordre avec des brindilles épineuses, souvent dans les baobabs et les acacias.','Construit de grands nids collectifs en désordre avec des brindilles épineuses.',''],
+tortoise:['Tortue léopard','Serengeti, Ngorongoro, Tarangire','Sa carapace tachetée lui a donné son nom. Elle broute les herbes et peut vivre des décennies.','Sa carapace a des motifs de léopard.','Si elle traverse la piste, attendez. Ne la soulevez jamais : le stress peut lui faire perdre une eau précieuse.'],
+vulture:['Vautour africain','Serengeti, Ngorongoro, Tarangire, Ruaha','Les éboueurs de la nature : en mangeant les carcasses, les vautours empêchent les maladies de se propager. L’empoisonnement a rendu cette espèce en danger critique.','Les éboueurs de la nature, aujourd’hui en danger critique à cause de l’empoisonnement.','Près d’une carcasse, gardez le véhicule à distance pour laisser les vautours se nourrir.'],
+marabou:['Marabout d’Afrique','Serengeti, lac Manyara, Ruaha, près des rivières et des villes','Une immense cigogne dont l’envergure est l’une des plus grandes de tous les oiseaux terrestres. Elle se nourrit souvent de carcasses avec les vautours.','Une cigogne géante dont l’envergure est l’une des plus grandes des oiseaux terrestres.',''],
+pangolin:['Pangolin terrestre','Serengeti, Ruaha, Tarangire (très rare, surtout la nuit)','Ses écailles sont en kératine, comme nos ongles, et il se roule en boule face au danger. Les pangolins comptent parmi les mammifères les plus braconnés au monde.','Couvert d’écailles de kératine, il se roule en boule face au danger.','Observer un pangolin est précieux : ne partagez jamais sa position et limitez lumière et bruit.'],
+aardvark:['Oryctérope','Serengeti, Tarangire, Ruaha (safaris de nuit)','Un creuseur nocturne qui se nourrit de fourmis et de termites. Les terriers qu’il abandonne deviennent la maison de nombreux autres animaux.','Ses terriers abandonnés deviennent la maison de nombreux autres animaux.','']});
+const COL={big5:['leone','leopardo','elefante','bufalo','rinoceronte'],little5:['sengi','antlion','beetle','weaver','tortoise'],misu:['iena','vulture','marabou','facocero','gnu'],hidden:['licaone','caracal','serval','pangolin','aardvark'],tz:['inseparabile','giraffa','scimpanze','fenicottero','gnu']};
+const ADD={
+en:{col:{big5:'Big Five',little5:'Little Five',misu:'Misunderstood Five',hidden:'Rare & Hidden',tz:'Tanzania Specials'},catx:{mam:'Other mammals',ins:'Insects'},tipx:{mam:'Many of these animals are shy and active at night: keep lights and noise low and give them time.',ins:'Watch closely, never touch or collect: even the smallest animals have their role.'},
+gl:'Through our lens',gs:'Every photo in this app was taken by the VfAW team in the field, with respect for the animals. Follow our work on Instagram.',follow:'Follow @voicesforanimalwelfare',credit:'© VfAW',yourPhoto:'Your photo',addPhoto:'Add your photo',chgPhoto:'Change your photo',
+want:'Photo wanted!',wantP:'We don\'t have a VfAW photo of this animal yet. If you took one, send it to us with your name and tell us we may use it: we will credit you.',copyMail:'Copy email address',mailCopied:'Email address copied',
+colG:'Complete the {n}',na:'Not assessed',other:'Other badges'},
+de:{col:{big5:'Big Five',little5:'Little Five',misu:'Missverstandene Fünf',hidden:'Selten & versteckt',tz:'Typisch Tansania'},catx:{mam:'Weitere Säugetiere',ins:'Insekten'},tipx:{mam:'Viele dieser Tiere sind scheu und nachtaktiv: Halte Licht und Lärm gering und lass ihnen Zeit.',ins:'Schau genau hin, aber berühre oder sammle nichts: Auch die kleinsten Tiere haben ihre Aufgabe.'},
+gl:'Durch unsere Linse',gs:'Jedes Foto in dieser App wurde vom VfAW-Team im Feld aufgenommen, mit Respekt vor den Tieren. Folge unserer Arbeit auf Instagram.',follow:'@voicesforanimalwelfare folgen',credit:'© VfAW',yourPhoto:'Dein Foto',addPhoto:'Eigenes Foto hinzufügen',chgPhoto:'Foto ändern',
+want:'Foto gesucht!',wantP:'Wir haben noch kein VfAW-Foto von diesem Tier. Wenn du eines gemacht hast, schick es uns mit deinem Namen und der Erlaubnis, es zu verwenden: Wir nennen dich als Fotografin oder Fotografen.',copyMail:'E-Mail-Adresse kopieren',mailCopied:'E-Mail-Adresse kopiert',
+colG:'Vervollständige: {n}',na:'Nicht bewertet',other:'Weitere Abzeichen'},
+fr:{col:{big5:'Big Five',little5:'Little Five',misu:'Les Cinq mal-aimés',hidden:'Rares et discrets',tz:'Spécial Tanzanie'},catx:{mam:'Autres mammifères',ins:'Insectes'},tipx:{mam:'Beaucoup de ces animaux sont timides et nocturnes : limitez lumière et bruit et laissez-leur du temps.',ins:'Observez de près, sans jamais toucher ni ramasser : même les plus petits animaux ont leur rôle.'},
+gl:'À travers notre objectif',gs:'Chaque photo de cette application a été prise sur le terrain par l’équipe VfAW, dans le respect des animaux. Suivez notre travail sur Instagram.',follow:'Suivre @voicesforanimalwelfare',credit:'© VfAW',yourPhoto:'Votre photo',addPhoto:'Ajouter votre photo',chgPhoto:'Changer votre photo',
+want:'Photo recherchée !',wantP:'Nous n’avons pas encore de photo VfAW de cet animal. Si vous en avez pris une, envoyez-la-nous avec votre nom et votre accord pour l’utiliser : nous vous citerons.',copyMail:'Copier l’adresse e-mail',mailCopied:'Adresse e-mail copiée',
+colG:'Complétez : {n}',na:'Non évalué',other:'Autres badges'}};
+for(const l of ['en','de','fr']){Object.assign(U[l],ADD[l]);Object.assign(U[l].cat,ADD[l].catx);Object.assign(U[l].tipd,ADD[l].tipx);U[l].tabs.splice(4,0,ADD[l].gl)}
+for(const l of ['en','de','fr'])U[l].G.splice(1,1);
+Object.assign(U.en,{srch:'Search an animal',info:'Info',hint:'Tap the circle to tick an animal. Tap Info for its photo and facts.',none:'No animal found.'});Object.assign(U.de,{srch:'Tier suchen',info:'Info',hint:'Tippe auf den Kreis, um ein Tier abzuhaken. Tippe auf Info für Foto und Steckbrief.',none:'Kein Tier gefunden.'});Object.assign(U.fr,{srch:'Rechercher un animal',info:'Infos',hint:'Touchez le cercle pour cocher un animal. Touchez Infos pour sa photo et sa fiche.',none:'Aucun animal trouvé.'});
+Object.assign(U.en,{editDates:'Change my safari dates',saveDates:'Save dates',datesSaved:'Dates updated'});Object.assign(U.de,{editDates:'Safari-Daten ändern',saveDates:'Daten speichern',datesSaved:'Daten aktualisiert'});Object.assign(U.fr,{editDates:'Modifier les dates du safari',saveDates:'Enregistrer les dates',datesSaved:'Dates mises à jour'});
+
+const LANGS=['en','de','fr'];
+let LANG=(()=>{try{const s=localStorage.getItem('vfaw-lang');if(LANGS.includes(s))return s}catch(e){}const n=(navigator.language||'en').slice(0,2).toLowerCase();return LANGS.includes(n)?n:'en'})();
+let T=U[LANG];
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const PHOTO={leone:'c-lion',leopardo:'c-leopard',elefante:'c-elephant',ghepardo:'c-cheetah',zebra:'c-zebra',gnu:'c-wildebeest',facocero:'c-warthog',babbuino:'c-baboon',impala:'c-impala',waterbuck:'c-waterbuck'};
+const TX={en:TXEN,de:TXDE,fr:TXFR};
+let A=[],byId={};
+function build(){A=BASE.map(b=>{const t=TX[LANG][b[0]]||TXEN[b[0]];return {id:b[0],sw:b[1],sci:b[2],c:b[3],iu:b[4],p:b[5],ph:PHOTO[b[0]],n:t[0],where:t[1],info:t[2],clue:t[3],tip:t[4]||T.tipd[b[3]=='pred'?'big5':b[3]],parks:TXEN[b[0]][1].toLowerCase()}});byId=Object.fromEntries(A.map(a=>[a.id,a]))}
+const PK=[['serengeti','Serengeti',150,72],['natron','Lake Natron',250,40],['ngorongoro','Ngorongoro',196,118],['arusha','Arusha',312,108],['manyara','Lake Manyara',250,148],['tarangire','Tarangire',292,192],['gombe','Gombe',44,150],['mahale','Mahale',62,238],['ruaha','Ruaha',196,304],['nyerere','Nyerere',318,322]];
+const pkName=k=>(PK.find(p=>p[0]==k)||[,''])[1];
+const pkOf=a=>PK.filter(p=>a.parks.includes(p[0])).map(p=>p[0]);
+const rar=p=>T.rar[p<=10?0:p<=20?1:p<=40?2:3];
+const LVP=[0,100,300,600,1000];
+const G=[{b:5,need:1,f:s=>s.length,m:'1'},{b:80,need:5,f:s=>s.filter(i=>['leone','leopardo','ghepardo','caracal','serval'].includes(i)).length,m:'Cat'},{b:50,need:5,f:s=>s.filter(i=>byId[i].c=='ucc').length,m:'Bird'},{b:60,need:5,f:s=>s.filter(i=>['VU','EN','CR'].includes(byId[i].iu)).length,m:'IUCN'},{b:60,need:3,f:(s,st)=>new Set(Object.values(st.seen).map(v=>v.park).filter(Boolean)).size,m:'Map'},{b:100,need:Math.ceil(BASE.length/2),f:s=>s.length,m:'50%'},{b:50,need:10,f:(s,st)=>st.qok,m:'Quiz'}];
+const CB={big5:[100,'B5'],little5:[100,'L5'],misu:[60,'M5'],hidden:[120,'Hid'],tz:[80,'TZ']};
+G.unshift(...Object.keys(COL).map(k=>({b:CB[k][0],need:COL[k].length,f:s=>s.filter(i=>COL[k].includes(i)).length,m:CB[k][1],col:k})));
+const gName=g=>g.col?fill(T.colG,{n:T.col[g.col]}):T.G[G.filter(x=>!x.col).indexOf(g)][0];
+const gDesc=g=>g.col?COL[g.col].map(i=>byId[i].n).join(', ')+'.':T.G[G.filter(x=>!x.col).indexOf(g)][1];
+const KEY='vfaw-diary-v1';
+let st={name:'',start:'',end:'',seen:{},qok:0,selfie:'',photos:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)st=Object.assign(st,v)}catch(e){}
+st.photos=st.photos||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));return true}catch(e){return false}};
+const ids=()=>Object.keys(st.seen).filter(i=>byId[i]);
+const won=()=>G.filter(g=>g.f(ids(),st)>=g.need);
+const score=()=>ids().reduce((t,i)=>t+byId[i].p,0)+won().reduce((t,g)=>t+g.b,0)+st.qok*5;
+const lvl=p=>{let i=0;LVP.forEach((l,k)=>{if(p>=l)i=k});return i};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)};
+const isoNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(T.loc,{day:'numeric',month:'short',year:'numeric'})};
+const ended=()=>!!st.end&&isoNow()>st.end;
+const lastDay=()=>!!st.end&&isoNow()>=st.end;
+const NEED_S=5,NEED_Q=10;
+
+/* ---------- static text & language switch ---------- */
+function applyStatic(){document.documentElement.lang=LANG;
+document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[e.dataset.i]);
+document.querySelectorAll('[data-ih]').forEach(e=>e.innerHTML=T[e.dataset.ih]);
+document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=T[e.dataset.ip]);
+document.querySelectorAll('[data-tab]').forEach((b,i)=>b.textContent=T.tabs[i]);
+$('#fields').innerHTML=T.f.map(x=>`<span>${x}</span>`).join('');
+document.querySelectorAll('[data-p]').forEach((b,i)=>b.lastChild.textContent=T.pl[i]);
+if(st.name)$('#start').textContent=T.cont;
+const sw=LANGS.map(l=>`<button data-lang="${l}" aria-pressed="${l==LANG}">${l.toUpperCase()}</button>`).join('');
+$('#langs').innerHTML=sw;$('#langs2').innerHTML=sw;
+const od=$('#od');if(od){$('#ptx .kick').textContent=T.signed;$('#ptx p').textContent=T.thanks;od.textContent=T.open;$('#wel').textContent=T.welcome}}
+
+/* ---------- opening ---------- */
+const deck=$('#deck'),sl=[...document.querySelectorAll('.sl')];
+$('#items').innerHTML=U.en.pl.map((t,i)=>`<li><button type="button" aria-pressed="false" data-p="${i}"><i></i><span></span></button></li>`).join('');
+$('#dots').innerHTML=sl.map(()=>'<b></b>').join('');
+const dots=[...document.querySelectorAll('.dots b')];
+const idx=()=>Math.round(deck.scrollLeft/deck.clientWidth);
+const go=i=>sl[Math.max(0,Math.min(sl.length-1,i))].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});
+const upd=()=>{const i=idx();dots.forEach((d,k)=>d.classList.toggle('on',k==i));$('#prev').disabled=i==0;$('#next').disabled=i==sl.length-1};
+deck.addEventListener('scroll',()=>requestAnimationFrame(upd));upd();
+$('#prev').onclick=()=>go(idx()-1);$('#next').onclick=()=>go(idx()+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'||$('#app').classList.contains('on'))return;if(e.key=='ArrowRight')go(idx()+1);if(e.key=='ArrowLeft')go(idx()-1)});
+$('#start').onclick=()=>{if(st.name)return openDiary();$('#splash').classList.add('gone')};
+const check=()=>{const all=[...document.querySelectorAll('[data-p]')].every(b=>b.getAttribute('aria-pressed')=='true');const a=$('#d1').value,b=$('#d2').value;$('#sb').disabled=!(all&&$('#nm').value.trim()&&a&&b&&b>=a)};
+$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');check()});
+['nm','d1','d2'].forEach(i=>$('#'+i).addEventListener('input',check));
+$('#sf').addEventListener('submit',e=>{e.preventDefault();if($('#sb').disabled)return;st.name=$('#nm').value.trim();st.start=$('#d1').value;st.end=$('#d2').value;save();
+const t=$('#ptx');t.className='tx done';t.innerHTML=`<img src="img/logo.png" alt=""><span class="kick"></span><h2><span id="wel"></span> <em></em></h2><p></p><button class="go" id="od" style="animation:none;margin-top:10px"></button>`;t.querySelector('em').textContent=st.name+'.';applyStatic();$('#od').onclick=openDiary;$('#nav').style.visibility='hidden'});
+
+/* ---------- diary ---------- */
+function openDiary(){all();$('#app').classList.add('on');$('#splash').classList.add('gone');$('#langs').hidden=true}
+
+function head(){const p=score(),i=lvl(p);$('#uname').textContent=st.name||T.traveller;$('#score').textContent=p;$('#pbar').style.width=ids().length/A.length*100+'%';
+$('#lvl').textContent=T.LV[i]+' · '+ids().length+'/'+A.length+' '+T.species+(LVP[i+1]?' · '+fill(T.next,{n:LVP[i+1]}):'');
+$('#trip').textContent=!st.end?'':ended()?fill(T.endedOn,{d:fmtD(st.end)}):fill(T.trip,{a:fmtD(st.start),b:fmtD(st.end)})}
+
+let cat='all';
+function filters(){$('#flt').innerHTML=[['all',T.all],...Object.keys(COL).map(k=>[k,T.col[k]]),['seen',T.stamped],['todo',T.todo]].map(([k,l])=>`<button data-f="${k}" class="${k==cat?'on':''}">${l}</button>`).join('')}
+const ICO={paw:'<ellipse cx="32" cy="42" rx="12" ry="10"/><circle cx="15" cy="27" r="5"/><circle cx="25" cy="16" r="5"/><circle cx="39" cy="16" r="5"/><circle cx="49" cy="27" r="5"/>',bird:'<path d="M52 10C30 12 16 28 13 54M52 10c2 18-12 34-35 40M24 41l14-2M30 31l12-2"/>',bug:'<ellipse cx="32" cy="37" rx="12" ry="16"/><path d="M32 21v32M25 14l4 7M39 14l-4 7M20 31l-8-4M20 41h-8M44 31l8-4M44 41h8"/>',shell:'<path d="M12 42c0-14 9-24 20-24s20 10 20 24z"/><path d="M22 42l4-12h12l4 12M26 30l6-8 6 8M8 42h48"/>'};
+const icon=c=>`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[c=='ucc'?'bird':c=='ins'?'bug':c=='rett'?'shell':'paw']}</svg>`;
+let q='';const norm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function cards(){const s=st.seen;const list=A.filter(a=>!q||[a.n,a.sw,a.sci,TXEN[a.id][0],TXDE[a.id]&&TXDE[a.id][0],TXFR[a.id]&&TXFR[a.id][0]].some(v=>norm(v).includes(q))).filter(a=>cat=='all'||(COL[cat]&&COL[cat].includes(a.id))||(cat=='seen'&&s[a.id])||(cat=='todo'&&!s[a.id]));let last='';
+$('#cards').innerHTML=list.map(a=>{const v=s[a.id];let h='';if(cat=='all'&&a.c!=last){last=a.c;h=`<li class="grp">${T.cat[a.c]}</li>`}return h+`<li class="row${v?' seen':''}${a.p>=40?' rare':''}"><button class="tick" data-tk="${a.id}" aria-pressed="${!!v}" aria-label="${esc(a.n)}"></button><button class="rb" data-a="${a.id}"><span class="nm"><b>${a.n}</b><small>${a.sw?a.sw+' · ':''}${v?esc(fmtD(v.d)||v.date||'')+(v.park?' · '+esc(pkName(v.park)):''):rar(a.p)}</small></span><span class="pt">${a.p}</span><span class="info">${T.info} ›</span></button></li>`}).join('')||`<li class="hint">${T.none}</li>`}
+
+function open(id){const a=byId[id],v=st.seen[id],sug=pkOf(a),lock=ended();
+$('#dc').innerHTML=(a.ph||st.photos[id]?`<figure class="dph"><img src="${a.ph?'img/'+a.ph+'.jpg':st.photos[id]}" alt="${esc(a.n)}"><figcaption>${a.ph?T.credit:T.yourPhoto}</figcaption></figure><div class="dbd"><h2 class="dn">${a.n}</h2>`:`<div class="dimg"><span class="ic big">${icon(a.c)}</span><h2>${a.n}</h2></div><div class="dbd">`)+`<p class="sci">${a.sci}${a.sw?` · ${T.sw}: <b style="font-style:normal;color:var(--lime)">${a.sw}</b>`:''}</p><div class="tags"><span>${T.cat[a.c]}</span><span>IUCN: ${a.iu?T.iu[a.iu]:T.na}</span><span class="${a.p>=40?'r':''}">${a.p} ${T.points} · ${rar(a.p)}</span></div><div><h5>${T.about}</h5><p>${a.info}</p></div><div><h5>${T.where}</h5><p>${a.where}</p></div><div class="tip"><h5>${T.tip}</h5><p>${a.tip}</p></div>`+(a.ph?'':`<div class="want"><h5>${T.want}</h5><p>${T.wantP}</p><p class="mail"><b>contact@vfaw-ngo.org</b> <button class="btn2" data-mail style="min-height:40px">${T.copyMail}</button></p></div>`)+(!a.ph&&v?`<div class="drow"><label class="btn2 file">${st.photos[id]?T.chgPhoto:T.addPhoto}<input type="file" accept="image/*" data-own="${id}"></label></div>`:'')+
+(v?`<div><h5>${T.yours}</h5><p>${esc(fmtD(v.d)||v.date||'')}${v.park?' · '+esc(pkName(v.park)):''}</p></div>${!v.park&&!lock?`<div><h5>${T.whereSaw}</h5><div class="pk">${[...PK].sort((x,y)=>sug.includes(y[0])-sug.includes(x[0])).map(p=>`<button class="${sug.includes(p[0])?'sug':''}" data-st="${id}" data-pk="${p[0]}">${p[1]}</button>`).join('')}</div></div>`:''}<div class="drow">${lock?'':`<button class="btn2" data-un="${id}">${T.unstamp}</button>`}<button class="btn" data-x>${T.close}</button></div>`
+:lock?`<p class="tip">${T.locked}</p><div class="drow"><button class="btn2" data-x>${T.close}</button></div>`
+:`<div><h5>${T.whereSaw}</h5><div class="pk">${[...PK].sort((x,y)=>sug.includes(y[0])-sug.includes(x[0])).map(p=>`<button class="${sug.includes(p[0])?'sug':''}" data-st="${id}" data-pk="${p[0]}">${p[1]}</button>`).join('')}<button data-st="${id}" data-pk="">${T.else}</button></div></div><div class="drow"><button class="btn2" data-x>${T.close}</button></div>`)+'</div>';
+const d=$('#dlg');if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}}
+
+function stamp(id,pk){if(st.seen[id]){st.seen[id].park=pk;save();all();return}const before=won();st.seen[id]={d:isoNow(),park:pk};save();toast(fill(T.tStamp,{n:byId[id].n,p:byId[id].p}));won().filter(g=>!before.includes(g)).forEach((g,i)=>setTimeout(()=>toast(fill(T.tBadge,{n:gName(g),p:g.b})),2800*(i+1)));all()}
+
+function map(){const c={};Object.values(st.seen).forEach(v=>{if(v.park)c[v.park]=(c[v.park]||0)+1});
+const L=(a,b)=>{const p=PK.find(x=>x[0]==a),q=PK.find(x=>x[0]==b);return `<line x1="${p[2]}" y1="${p[3]}" x2="${q[2]}" y2="${q[3]}"/>`};
+$('#map').innerHTML=`<svg viewBox="0 0 400 370" role="img" aria-label="${esc(T.mh)}"><path d="M30 14 Q90 -4 108 32 Q100 60 62 56 Q22 50 30 14Z" fill="#12210f"/><text x="66" y="34" fill="#4b5a2b" font-size="10" text-anchor="middle">${T.victoria}</text><path d="M30 120 Q44 160 40 200 Q50 250 74 290 L66 296 Q40 250 30 200 Q22 160 22 122Z" fill="#12210f"/><text x="378" y="250" fill="#4b5a2b" font-size="10" text-anchor="end">${T.ocean}</text><g stroke="#3a3f28" stroke-width="2" stroke-dasharray="4 5">${L('arusha','tarangire')}${L('tarangire','manyara')}${L('manyara','ngorongoro')}${L('ngorongoro','serengeti')}${L('ngorongoro','natron')}${L('ruaha','nyerere')}${L('gombe','mahale')}</g>${PK.map(p=>{const n=c[p[0]]||0;return `<g><circle cx="${p[2]}" cy="${p[3]}" r="${n?12:7}" fill="${n?'#a7f109':'#0a0b06'}" stroke="${n?'#a7f109':'#C8BA78'}" stroke-width="2"/>${n?`<text x="${p[2]}" y="${p[3]+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#020101">${n}</text>`:''}<text x="${p[2]}" y="${p[3]-17}" text-anchor="middle" font-size="12" fill="${n?'#fff':'#9a957f'}">${p[1]}</text></g>`}).join('')}</svg>`;
+$('#plist').innerHTML=PK.map(p=>{const n=c[p[0]]||0;return `<div class="${n?'on':''}"><span>${p[1]}</span><b>${n?fill(T.nStamped,{n}):''}</b></div>`}).join('')}
+
+let cur=null;
+function quiz(){const pool=[...A].sort(()=>Math.random()-.5);cur=pool[0];const o=[cur,...pool.slice(1).filter(a=>a.c==cur.c).slice(0,2)];let k=1;while(o.length<3){if(!o.includes(pool[k]))o.push(pool[k]);k++}o.sort(()=>Math.random()-.5);$('#clue').textContent=cur.clue;$('#opts').innerHTML=o.map(a=>`<button data-q="${a.id}">${a.n}</button>`).join('');delete $('#opts').dataset.done;$('#qres').textContent=fill(T.qr,{n:st.qok})}
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||$('#opts').dataset.done)return;$('#opts').dataset.done=1;const ok=b.dataset.q==cur.id;b.classList.add(ok?'right':'wrong');if(!ok)$(`[data-q="${cur.id}"]`).classList.add('right');if(ok){const before=won();st.qok++;save();head();won().filter(g=>!before.includes(g)).forEach(g=>toast(fill(T.tBadge,{n:gName(g),p:g.b})))}$('#qres').textContent=(ok?T.qok:fill(T.qno,{n:cur.n}))+fill(T.qr,{n:st.qok})});
+$('#qnext').onclick=quiz;
+
+function badges(){const s=ids(),w=won();$('#bdg').innerHTML=G.map((g,i)=>{const n=Math.min(g.f(s,st),g.need),ok=w.includes(g);return `<div class="bg${ok?' won':''}"><div class="md">${g.m}</div><div style="flex:1"><b>${esc(gName(g))}</b><p>${esc(gDesc(g))} +${g.b} ${T.points}</p><div class="gb"><i style="width:${n/g.need*100}%"></i></div></div></div>`}).join('');
+$('#edd').innerHTML=ended()?'':`<h3 style="font-size:22px;margin-top:26px">${T.editDates}</h3><div class="dts" style="max-width:520px"><label>${T.d1}<input type="date" id="e1" value="${esc(st.start)}"></label><label>${T.d2}<input type="date" id="e2" value="${esc(st.end)}"></label></div><p><button class="btn" id="esave">${T.saveDates}</button></p>`;
+const p=score();$('#lvls').innerHTML=LVP.map((l,i)=>{const nx=LVP[i+1]??l;const w=p>=nx?100:p<l?0:LVP[i+1]?(p-l)/(nx-l)*100:100;return `<div class="lv"><span>${T.LV[i]}</span><div><i style="width:${w}%"></i></div></div>`}).join('')}
+
+/* ---------- certificate ---------- */
+const reqs=()=>[[fill(T.r1,{n:NEED_S}),Math.min(ids().length,NEED_S),NEED_S],[fill(T.r2,{n:NEED_Q}),Math.min(st.qok,NEED_Q),NEED_Q],[fill(T.r3,{d:fmtD(st.end)}),lastDay()?1:0,1]];
+const certOK=()=>reqs().every(r=>r[1]>=r[2]);
+let logoImg=null;const loadImg=src=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src});
+const fit=(x,t,max,size,font)=>{let s=size;x.font=font.replace('{s}',s);while(x.measureText(t).width>max&&s>14){s-=2;x.font=font.replace('{s}',s)}};
+async function drawCert(){try{await Promise.all([document.fonts.load('80px Anton'),document.fonts.load('600 26px "Work Sans"')])}catch(e){}
+if(!logoImg)logoImg=await loadImg('img/logo.png').catch(()=>null);
+const selfie=st.selfie?await loadImg(st.selfie).catch(()=>null):null;
+const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),M=W-180;
+x.fillStyle='#020101';x.fillRect(0,0,W,H);const g=x.createRadialGradient(W/2,0,0,W/2,0,900);g.addColorStop(0,'#26300b');g.addColorStop(1,'rgba(2,1,1,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.strokeStyle='#C8BA78';x.lineWidth=4;x.beginPath();if(x.roundRect)x.roundRect(36,36,W-72,H-72,36);else x.rect(36,36,W-72,H-72);x.stroke();
+const best=ids().map(i=>byId[i]).filter(a=>a.ph).sort((p,q)=>q.p-p.p)[0];const bimg=best?await loadImg('img/'+best.ph+'.jpg').catch(()=>null):null;
+if(bimg){const s2=Math.max(W/bimg.width,H*.62/bimg.height);x.globalAlpha=.45;x.drawImage(bimg,W/2-bimg.width*s2/2,0,bimg.width*s2,bimg.height*s2);x.globalAlpha=1;const gg=x.createLinearGradient(0,0,0,H*.65);gg.addColorStop(0,'rgba(2,1,1,.55)');gg.addColorStop(1,'#020101');x.fillStyle=gg;x.fillRect(0,0,W,H*.65)}
+x.strokeStyle='#C8BA78';x.lineWidth=4;x.beginPath();if(x.roundRect)x.roundRect(36,36,W-72,H-72,36);else x.rect(36,36,W-72,H-72);x.stroke();
+x.textAlign='center';let y=70;
+if(logoImg){x.drawImage(logoImg,W/2-90,y,180,180);y+=190}
+x.fillStyle='#C8BA78';x.font='600 26px "Work Sans",sans-serif';x.fillText('VOICES FOR ANIMAL WELFARE',W/2,y+10);y+=62;
+x.fillStyle='#fff';fit(x,T.c1,M,48,'{s}px Anton,Impact,sans-serif');x.fillText(T.c1,W/2,y);y+=30;
+if(selfie){const R=150,cy=y+R+20;x.save();x.beginPath();x.arc(W/2,cy,R,0,Math.PI*2);x.clip();const s=Math.max(2*R/selfie.width,2*R/selfie.height);x.drawImage(selfie,W/2-selfie.width*s/2,cy-selfie.height*s/2,selfie.width*s,selfie.height*s);x.restore();x.lineWidth=8;x.strokeStyle='#a7f109';x.beginPath();x.arc(W/2,cy,R+4,0,Math.PI*2);x.stroke();y=cy+R+40}else y+=40;
+x.fillStyle='#e6e2d2';x.font='28px "Work Sans",sans-serif';x.fillText(T.c2,W/2,y+20);y+=110;
+const nm=st.name||T.traveller;x.fillStyle='#a7f109';fit(x,nm,M,110,'{s}px Anton,Impact,sans-serif');x.fillText(nm,W/2,y);y+=56;
+x.fillStyle='#e6e2d2';fit(x,T.c3,M,28,'{s}px "Work Sans",sans-serif');x.fillText(T.c3,W/2,y);y+=44;
+x.fillStyle='#C8BA78';x.font='600 26px "Work Sans",sans-serif';x.fillText(`${fmtD(st.start)}  –  ${fmtD(st.end)}`,W/2,y);y+=110;
+const parks=new Set(Object.values(st.seen).map(v=>v.park).filter(Boolean)).size;
+[[ids().length,T.species],[parks,T.parks],[score(),T.points]].forEach((v,i)=>{const cx=W/2+(i-1)*260;x.fillStyle='#fff';x.font='84px Anton,Impact,sans-serif';x.fillText(String(v[0]),cx,y);x.fillStyle='#b9b49c';x.font='24px "Work Sans",sans-serif';x.fillText(v[1],cx,y+38)});y+=100;
+x.fillStyle='#C8BA78';x.font='600 32px "Work Sans",sans-serif';x.fillText(T.LV[lvl(score())],W/2,y);y+=50;
+x.fillStyle='#cfcab4';x.font='22px "Work Sans",sans-serif';let line='',lines=[];ids().map(i=>byId[i].n).forEach(w=>{const t=line?line+' · '+w:w;if(x.measureText(t).width>W-200){lines.push(line);line=w}else line=t});if(line)lines.push(line);
+lines.slice(0,Math.max(1,Math.floor((H-150-y)/32))).forEach(l=>{x.fillText(l,W/2,y);y+=32});
+x.fillStyle='#a7f109';x.font='600 28px "Work Sans",sans-serif';x.fillText('@voicesforanimalwelfare  ·  vfaw-ngo.org',W/2,H-80);if(best){x.fillStyle='#8f8a73';x.font='18px "Work Sans",sans-serif';x.fillText(best.n+' · Photo © VfAW',W/2,H-52)}
+return c}
+async function cert(){$('#req').innerHTML=reqs().map(q=>`<div class="${q[1]>=q[2]?'ok':''}"><i></i><span>${esc(q[0])}</span><b>${q[2]>1?q[1]+'/'+q[2]:(q[1]?T.done:'')}</b></div>`).join('');
+const w=$('#cwrap');if(!certOK()){w.innerHTML=`<div class="lock"><img src="img/logo.png" alt=""><p>${T.lock}</p></div>`;return}
+w.innerHTML=`<img id="cimg" class="cimg" alt="${esc(T.xh)}"><div class="cact"><label class="btn2 file">${st.selfie?T.selfie2:T.selfie}<input type="file" accept="image/*" capture="user" id="self"></label><button class="btn" id="dl">${T.dl}</button><button class="btn2" id="copy">${T.copy}</button></div><p class="sub" id="dlmsg" style="text-align:center">${T.snote}</p>`;
+const c=await drawCert();const im=$('#cimg');if(im)im.src=c.toDataURL('image/png')}
+$('#p-cert').addEventListener('change',async e=>{if(e.target.id!='self'||!e.target.files[0])return;const url=URL.createObjectURL(e.target.files[0]);try{const im=await loadImg(url);const S=520,cv=document.createElement('canvas');cv.width=cv.height=S;const s=Math.max(S/im.width,S/im.height);cv.getContext('2d').drawImage(im,S/2-im.width*s/2,S/2-im.height*s/2,im.width*s,im.height*s);st.selfie=cv.toDataURL('image/jpeg',.82);save();cert()}catch(err){toast(T.badphoto)}finally{URL.revokeObjectURL(url)}});
+$('#p-cert').addEventListener('click',async e=>{const t=e.target;
+if(t.id=='copy'){try{await navigator.clipboard.writeText(fill(T.cap,{s:ids().length,p:score()}));toast(T.copied)}catch(err){toast(T.nocopy)}}
+if(t.id=='dl'){const c=await drawCert();const blob=await new Promise(r=>c.toBlob(r,'image/png'));const fn='VfAW-safari-certificate.png';let d=null;try{d=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(err){}
+if(d){try{await d.save({filename:fn,data:blob});toast(T.saved)}catch(err){$('#dlmsg').textContent=err&&err.code=='declined'?T.cancel:T.nodl}}
+else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();$('#dlmsg').textContent=T.fallback}}});
+
+function gallery(){$('#gal').innerHTML=A.filter(a=>a.ph).map(a=>`<figure data-a="${a.id}" tabindex="0"><img src="img/${a.ph}.jpg" alt="${esc(a.n)}" loading="lazy"><figcaption><b>${a.n}</b><span>${T.credit}</span></figcaption></figure>`).join('')}
+function all(){head();filters();cards();map();badges();gallery();cert();if(cur){quiz()}}
+
+document.addEventListener('click',e=>{const t=e.target;let b;
+if(b=t.closest('[data-lang]')){LANG=b.dataset.lang;T=U[LANG];try{localStorage.setItem('vfaw-lang',LANG)}catch(err){}build();applyStatic();if($('#app').classList.contains('on'))all();if($('#dlg').open)$('#dlg').close();return}
+if(b=t.closest('[data-tk]')){const id=b.dataset.tk;if(ended()){toast(T.locked);return}if(st.seen[id]){delete st.seen[id];save();all()}else stamp(id,'');return}
+if(b=t.closest('[data-f]')){cat=b.dataset.f;filters();cards()}
+else if(b=t.closest('[data-a]'))open(b.dataset.a);
+else if((b=t.closest('[data-st]'))&&!ended()){stamp(b.dataset.st,b.dataset.pk);open(b.dataset.st)}
+else if((b=t.closest('[data-un]'))&&!ended()){delete st.seen[b.dataset.un];save();all();open(b.dataset.un)}
+else if(t.closest('[data-x]'))$('#dlg').close();
+else if(b=t.closest('[data-tab]')){document.querySelectorAll('[data-tab]').forEach(x=>{const on=x==b;x.setAttribute('aria-selected',on);$('#p-'+x.dataset.tab).hidden=!on});const tb=b.dataset.tab;if(tb=='quiz'&&!cur)quiz();if(tb=='cert')cert();if(tb=='badges')badges();if(tb=='map')map();if(tb=='cards')cards();$('#app').scrollTop=0}
+else if(t.id=='esave'){const a=$('#e1').value,c=$('#e2').value;if(a&&c&&c>=a){st.start=a;st.end=c;save();all();toast(T.datesSaved)}}
+else if(t.id=='rst'){$('#rstc').innerHTML=`${esc(T.sure)} <button class="btn2" id="rsty" style="min-height:40px">${esc(T.yes)}</button>`}
+else if(t.id=='rsty'){try{localStorage.removeItem(KEY)}catch(err){}location.reload()}
+});
+$('#dlg').addEventListener('click',e=>{if(e.target==$('#dlg'))$('#dlg').close()});
+$('#srch').addEventListener('input',e=>{q=norm(e.target.value.trim());cards()});
+$('#dlg').addEventListener('click',async e=>{if(!e.target.closest('[data-mail]'))return;try{await navigator.clipboard.writeText('contact@vfaw-ngo.org');toast(T.mailCopied)}catch(err){toast(T.nocopy)}});
+document.addEventListener('change',async e=>{const id=e.target.dataset&&e.target.dataset.own;if(!id||!e.target.files[0])return;const url=URL.createObjectURL(e.target.files[0]);try{const im=await loadImg(url);const S=640,k=Math.min(1,S/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);st.photos[id]=cv.toDataURL('image/jpeg',.8);if(!save()){delete st.photos[id];toast(T.nocopy)}cards();open(id)}catch(err){toast(T.badphoto)}finally{URL.revokeObjectURL(url)}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches&&e.target.matches('figure[data-a]'))open(e.target.dataset.a)});
+if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+
+build();applyStatic();
+}
+</script>
+
+</body>
+</html>
